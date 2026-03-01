@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OCD | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* MASTERPIECE OCD CONDITION PAGE */
+        
+        body {
+            overflow-x: hidden;
+            background: 
+                radial-gradient(circle at 30% 35%, rgba(236, 72, 153, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 70% 65%, rgba(244, 114, 182, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 50% 15%, rgba(219, 39, 119, 0.015) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(251, 242, 245, 0.3) 0%, rgba(247, 243, 249, 0.2) 100%);
+            animation: ocdBackground 70s ease-in-out infinite;
+        }
+        
+        /* Spectacular header effects */
+        .main-header-centered {
+            position: relative;
+            background: linear-gradient(
+                135deg, 
+                #ec4899 0%, 
+                #f472b6 50%,
+                #ec4899 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            animation: headerGradientShift 8s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(236, 72, 153, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-header-centered::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: headerShine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Premium navigation */
+        .top-nav ul li {
+            animation: navItemSlide 1s ease-out both;
+        }
+        
+        .top-nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        .top-nav ul li:nth-child(2) { animation-delay: 0.2s; }
+        .top-nav ul li:nth-child(3) { animation-delay: 0.3s; }
+        .top-nav ul li:nth-child(4) { animation-delay: 0.4s; }
+        .top-nav ul li:nth-child(5) { animation-delay: 0.5s; }
+        .top-nav ul li:nth-child(6) { animation-delay: 0.6s; }
+        .top-nav ul li:nth-child(7) { animation-delay: 0.7s; }
+        
+        .top-nav ul li.active a {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) !important;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-2px) scale(1.05) !important;
+            animation: activeNavGlow 3s ease-in-out infinite;
+        }
+        
+        /* Spectacular main title */
+        .content-article header h1 {
+            background: linear-gradient(
+                135deg,
+                #ec4899 0%,
+                #f472b6 30%,
+                #db2777 70%,
+                #be185d 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: ocdTitleGradient 8s ease-in-out infinite, titleEntrance 1.5s ease-out;
+            text-shadow: 0 4px 20px rgba(236, 72, 153, 0.3) !important;
+            position: relative;
+            display: inline-block;
+            font-size: 2.8rem !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .content-article header h1::after {
+            content: '🔄💖';
+            position: absolute;
+            top: -12px;
+            right: -70px;
+            font-size: 1.8rem;
+            animation: ocdIconFloat 6s ease-in-out infinite;
+        }
+        
+        .content-article header h1::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ec4899, #f472b6, #db2777, #ec4899);
+            background-size: 300% 100%;
+            border-radius: 3px;
+            animation: ocdTitleUnderline 6s ease-in-out infinite;
+        }
+        
+        /* Premium article layout */
+        .article-layout {
+            animation: layoutSlideIn 1.5s ease-out 0.8s both;
+            position: relative;
+        }
+        
+        .article-layout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(236, 72, 153, 0.008) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(244, 114, 182, 0.008) 0%, transparent 60%);
+            animation: articleParticles 40s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular TOC card */
+        .toc.card {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(251, 242, 245, 0.7) 50%,
+                rgba(255, 255, 255, 0.9) 100%
+            ) !important;
+            backdrop-filter: blur(25px) !important;
+            border-radius: 30px !important;
+            border: 2px solid rgba(244, 114, 182, 0.15) !important;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.06),
+                0 10px 30px rgba(244, 114, 182, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            animation: tocSlideIn 1.5s ease-out 1.2s both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+            position: sticky !important;
+            top: 20px !important;
+        }
+        
+        .toc.card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(244, 114, 182, 0.03) 0%, transparent 70%),
+                radial-gradient(circle at 70% 70%, rgba(236, 72, 153, 0.02) 0%, transparent 70%);
+            animation: tocParticles 30s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: 30px;
+        }
+        
+        .toc.card:hover {
+            transform: translateY(-8px) scale(1.01) !important;
+            box-shadow: 
+                0 35px 90px rgba(244, 114, 182, 0.12),
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(244, 114, 182, 0.25) !important;
+        }
+        
+        .toc h2 {
+            background: linear-gradient(135deg, #374151, #f472b6) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: tocTitleGradient 6s ease-in-out infinite;
+            font-size: 1.3rem !important;
+            position: relative;
+            z-index: 2;
+            padding: 25px 25px 15px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul {
+            position: relative;
+            z-index: 2;
+            list-style: none !important;
+            padding: 0 25px 25px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul li {
+            animation: tocItemSlide 1s ease-out both;
+            margin-bottom: 12px !important;
+        }
+        
+        .toc ul li:nth-child(1) { animation-delay: 1.5s; }
+        .toc ul li:nth-child(2) { animation-delay: 1.6s; }
+        .toc ul li:nth-child(3) { animation-delay: 1.7s; }
+        .toc ul li:nth-child(4) { animation-delay: 1.8s; }
+        .toc ul li:nth-child(5) { animation-delay: 1.9s; }
+        
+        .toc ul li a {
+            display: block !important;
+            padding: 12px 20px !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.7) 0%,
+                rgba(251, 242, 245, 0.5) 100%
+            ) !important;
+            border-radius: 18px !important;
+            border: 1px solid rgba(244, 114, 182, 0.1) !important;
+            text-decoration: none !important;
+            color: #374151 !important;
+            font-weight: 500 !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+        }
+        
+        .toc ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(244, 114, 182, 0.08),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+        
+        .toc ul li a:hover {
+            transform: translateX(5px) scale(1.02) !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(251, 242, 245, 0.7) 100%
+            ) !important;
+            border-color: rgba(244, 114, 182, 0.25) !important;
+            box-shadow: 
+                0 8px 20px rgba(244, 114, 182, 0.1),
+                0 3px 10px rgba(0, 0, 0, 0.05) !important;
+            color: #f472b6 !important;
+        }
+        
+        .toc ul li a:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium main content area */
+        .content-main {
+            animation: mainContentSlide 1.5s ease-out 1.5s both;
+            position: relative;
+        }
+        
+        .content-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 30%, rgba(236, 72, 153, 0.005) 0%, transparent 60%),
+                radial-gradient(circle at 75% 70%, rgba(244, 114, 182, 0.005) 0%, transparent 60%);
+            animation: mainContentParticles 45s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular section styling */
+        .content-main section {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(248, 249, 250, 0.7) 50%,
+                rgba(255, 255, 255, 0.85) 100%
+            ) !important;
+            backdrop-filter: blur(20px) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(244, 114, 182, 0.08) !important;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.04),
+                0 6px 20px rgba(244, 114, 182, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            padding: 35px !important;
+            margin-bottom: 30px !important;
+            animation: sectionSlideIn 1s ease-out both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-main section:nth-child(1) { animation-delay: 1.8s; }
+        .content-main section:nth-child(2) { animation-delay: 2.0s; }
+        .content-main section:nth-child(3) { animation-delay: 2.2s; }
+        .content-main section:nth-child(4) { animation-delay: 2.4s; }
+        .content-main section:nth-child(5) { animation-delay: 2.6s; }
+        
+        .content-main section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(236, 72, 153, 0.01) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(244, 114, 182, 0.01) 0%, transparent 60%);
+            animation: sectionParticles 35s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: 25px;
+        }
+        
+        .content-main section:hover {
+            transform: translateY(-5px) scale(1.005) !important;
+            box-shadow: 
+                0 25px 70px rgba(244, 114, 182, 0.08),
+                0 10px 30px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(244, 114, 182, 0.15) !important;
+        }
+        
+        /* Premium section headers */
+        .content-main section h2 {
+            background: linear-gradient(135deg, #374151, #f472b6, #ec4899) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: sectionTitleGradient 8s ease-in-out infinite;
+            font-size: 1.8rem !important;
+            margin-bottom: 20px !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section h3 {
+            background: linear-gradient(135deg, #4b5563, #f472b6) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: sectionSubtitleGradient 6s ease-in-out infinite;
+            font-size: 1.4rem !important;
+            margin: 25px 0 15px 0 !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Premium text content */
+        .content-main section p {
+            position: relative;
+            z-index: 2;
+            color: #374151 !important;
+            line-height: 1.7 !important;
+            font-size: 1.05rem !important;
+            margin-bottom: 20px !important;
+            animation: textFadeInUp 1s ease-out both;
+        }
+        
+        .content-main section ul {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section ul li {
+            color: #4b5563 !important;
+            line-height: 1.6 !important;
+            margin-bottom: 8px !important;
+            animation: listItemSlide 1s ease-out both;
+            position: relative;
+            padding-left: 25px !important;
+        }
+        
+        .content-main section ul li::before {
+            content: '⊹';
+            position: absolute;
+            left: 0;
+            color: #f472b6 !important;
+            font-weight: bold;
+            animation: bulletPulse 3s ease-in-out infinite;
+        }
+        
+        /* MASTERPIECE KEYFRAMES */
+        @keyframes ocdBackground {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 50% 0%, 0% 0%; }
+            25% { background-position: 50% 50%, 50% 100%, 100% 50%, 25% 25%; }
+            50% { background-position: 100% 100%, 0% 50%, 50% 100%, 50% 50%; }
+            75% { background-position: 50% 50%, 50% 0%, 0% 50%, 75% 75%; }
+        }
+        
+        @keyframes headerGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(300%) rotate(45deg); }
+        }
+        
+        @keyframes navItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes activeNavGlow {
+            0%, 100% { 
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                box-shadow: 0 6px 25px rgba(255, 255, 255, 0.5), 0 0 20px rgba(236, 72, 153, 0.3);
+            }
+        }
+        
+        @keyframes ocdTitleGradient {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 25% 0%; }
+            50% { background-position: 75% 50%; }
+            75% { background-position: 100% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.8);
+                filter: blur(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes ocdIconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-8px) rotate(90deg) scale(1.03); }
+            50% { transform: translateY(5px) rotate(180deg) scale(0.98); }
+            75% { transform: translateY(-3px) rotate(270deg) scale(1.01); }
+        }
+        
+        @keyframes ocdTitleUnderline {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes layoutSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                filter: blur(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes articleParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+        
+        @keyframes tocSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.9) rotateY(-10deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes tocParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(180deg); }
+        }
+        
+        @keyframes tocTitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes tocItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px) scale(0.95);
+                filter: blur(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes mainContentSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) scale(0.95) rotateY(8deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes mainContentParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(180deg); }
+        }
+        
+        @keyframes sectionSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes sectionParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(180deg); }
+        }
+        
+        @keyframes sectionTitleGradient {
+            0% { background-position: 0% 50%; }
+            33% { background-position: 50% 0%; }
+            66% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes sectionSubtitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes textFadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes listItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bulletPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        /* Responsive masterpiece */
+        @media (max-width: 768px) {
+            .main-header-centered::before { display: none; }
+            .article-layout::before { display: none; }
+            .toc.card::before { display: none; }
+            .content-main::before { display: none; }
+            .content-main section::before { display: none; }
+            .toc ul li a::before { display: none; }
+            
+            .content-article header h1::after {
+                right: -40px;
+                font-size: 1.4rem;
+            }
+            
+            .toc.card {
+                position: static !important;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="brand-logo">
+                    <h2>Clario</h2>
+                </div>
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="index.html" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    <li class="dropdown active">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content-no-sidebar">
+            <div class="content-article">
+                <header>
+                    <h1>Understanding Obsessive-Compulsive Disorder (OCD)</h1>
+                </header>
+
+                <div class="article-layout">
+                    <nav class="toc card">
+                        <h2>Table of Contents</h2>
+                        <ul>
+                            <li><a href="#intro">Introduction</a></li>
+                            <li><a href="#symptoms">Symptoms: Obsessions vs. Compulsions</a></li>
+                            <li><a href="#causes">Causes & Risk Factors</a></li>
+                            <li><a href="#diagnosis">Diagnosis</a></li>
+                            <li><a href="#treatment">Treatment</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="article-main-content">
+                        <section id="intro">
+                            <h2>Introduction</h2>
+                            <p>Obsessive-Compulsive Disorder (OCD) is a mental health condition characterized by a pattern of unwanted thoughts and fears (obsessions) that lead you to do repetitive behaviors (compulsions). These obsessions and compulsions interfere with daily activities and cause significant distress. While you may recognize that your obsessions aren't reasonable, you may feel powerless to stop them and the compulsive rituals you perform. OCD is a chronic condition, but with effective treatment, individuals can manage their symptoms and live full, productive lives.</p>
+                        </section>
+
+                        <section id="symptoms">
+                            <h2>Symptoms: Obsessions vs. Compulsions</h2>
+                            <p>OCD includes both obsessions and compulsions, though it's possible to have only one. However, most people with OCD experience both.</p>
+                            
+                            <h3>Obsessions</h3>
+                            <p>Obsessions are repeated, persistent, and unwanted thoughts, urges, or images that are intrusive and cause distress or anxiety. You might try to ignore them or get rid of them by performing a compulsive behavior or ritual. Common themes include:</p>
+                            <ul>
+                                <li>Fear of contamination by germs or dirt.</li>
+                                <li>Doubts about having locked the door or turned off the stove.</li>
+                                <li>Intense stress when objects aren't orderly or facing a certain way.</li>
+                                <li>Unwanted, intrusive thoughts about aggression, or religious or sexual subjects.</li>
+                            </ul>
+                            
+                            <h3>Compulsions</h3>
+                            <p>Compulsions are repetitive behaviors that you feel driven to perform. These behaviors or mental acts are meant to reduce anxiety related to your obsessions or prevent something dreaded from happening. However, engaging in the compulsions brings no pleasure and may offer only a temporary relief from anxiety. Common themes include:</p>
+                            <ul>
+                                <li>Excessive hand-washing until your skin is raw.</li>
+                                <li>Checking doors repeatedly to make sure they're locked.</li>
+                                <li>Ordering and arranging things in a precise way.</li>
+                                <li>Silently repeating a prayer, word, or phrase.</li>
+                                <li>Counting in certain patterns.</li>
+                            </ul>
+                        </section>
+                        
+                        <section id="causes">
+                            <h2>Causes & Risk Factors</h2>
+                            <p>The cause of obsessive-compulsive disorder isn't fully understood. Main theories include a combination of biological, genetic, and environmental factors.</p>
+                            <ul>
+                                <li><strong>Biology:</strong> OCD may be a result of changes in your body's own natural chemistry or brain functions. There appears to be a connection to certain brain circuits that may not be functioning typically.</li>
+                                <li><strong>Genetics:</strong> OCD may have a genetic component, but specific genes have yet to be identified. Having a first-degree relative with OCD increases the risk.</li>
+                                <li><strong>Learning:</strong> Obsessive fears and compulsive behaviors can be learned from watching family members or gradually learned over time.</li>
+                                <li><strong>Stressful Life Events:</strong> Experiencing traumatic or stressful events may trigger the intrusive thoughts, rituals, and emotional distress characteristic of OCD.</li>
+                            </ul>
+                        </section>
+
+                        <section id="diagnosis">
+                            <h2>Diagnosis</h2>
+                            <p>A diagnosis of OCD requires an evaluation by a mental health professional. The process typically involves a psychological evaluation that includes discussing your thoughts, feelings, symptoms, and behavior patterns. The professional will use the criteria in the Diagnostic and Statistical Manual of Mental Disorders (DSM-5) to determine if your obsessions and compulsions are severe enough to be classified as OCD. To be diagnosed, the obsessions and compulsions must be time-consuming (take up more than an hour a day), cause major distress, or impair your work, social, or other important functions.</p>
+                        </section>
+
+                        <section id="treatment">
+                            <h2>Treatment</h2>
+                            <p>OCD treatment may not result in a cure, but it can help bring symptoms under control so that they don't rule your daily life. The two main treatments for OCD are psychotherapy and medications.</p>
+                            
+                            <h3>Psychotherapy</h3>
+                            <p>Cognitive Behavioral Therapy (CBT) is an effective treatment for many people with OCD. A specific type of CBT called Exposure and Response Prevention (ERP) is considered the gold standard. ERP involves gradually exposing you to your feared object or obsession and teaching you ways to resist the urge to perform your compulsive rituals. This process helps you learn that your anxious feelings will fade over time without the need for compulsions.</p>
+                            
+                            <h3>Medications</h3>
+                            <p>Certain psychiatric medications can help control the obsessions and compulsions of OCD. Most commonly, antidepressants are tried first. Specifically, selective serotonin reuptake inhibitors (SSRIs) are often prescribed to help reduce OCD symptoms by increasing levels of serotonin in the brain. It can take several weeks to months to see benefits from medication.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Floating Reading Progress Indicator -->
+        <div class="reading-progress-indicator">
+            <div class="progress-circle">
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-text">Reading</div>
+        </div>
+    </div>
+    <script src="dashboard.script.js"></script>
+    <div id="toast-notification"></div>
+</body>
+</html>

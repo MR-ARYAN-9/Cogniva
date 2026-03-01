@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">      
+    
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="header-scroll.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+    <div class="header-top-row">
+        <div class="user-info-right">
+            Logged in as: <span id="username-display"></span> | <a href="#" id="logout-btn" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        </div>
+    </div>
+    <div class="brand-logo main-logo">
+            <img src="images/clario.png" alt="Clario Brain Logo " class="logo-img">
+    </div> 
+    <nav class="top-nav">
+        <ul>
+            <li class="nav-logo">
+                <img src="images/clario.png" alt="Clario Brain Logo" class="logo-img-small">
+            </li>
+            
+            <li class="active"><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+
+            <li class="dropdown">
+                <a href="condition-az.html">Condition A-Z</a>
+                <ul class="dropdown-menu">
+                    <li><a href="anxiety.html">Anxiety</a></li>
+                    <li><a href="depression.html">Depression</a></li>
+                    <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                    <li><a href="condition-az.html">View More</a></li>
+                    <li><a href="face-analysis.html"><i class="fas fa-user-astronaut"></i> Face Analysis</a></li>
+                </ul>
+            </li>
+            <li><a href="journal.html">Journal</a></li>
+            <li><a href="practice.html">Wellness Practice</a></li>
+            <li><a href="question.html">Daily Question</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+            <li><a href="chat.html">Chat with AI</a></li>
+        </ul>
+    </nav>
+</header>
+
+        <!-- <div class="info-banner">
+            <div class="banner-left-content">
+                <p class="banner-secondary-text">Mental health isn't option, it's essential.</p>
+            </div>
+            <div class="banner-right-stats">
+                <div class="stat-item">
+                    <p class="stat-description">Article<br>on<br>Mental<br>Wellness</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <p class="stat-description">Covering stress<br>anxiety,sleep,<br>&<br>more</p>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <p class="stat-description">Tips to<br>Improve<br>Mental<br>Wellbeing</p>
+                </div>
+            </div>
+        </div> -->
+        
+        <div class="dashboard-horizontal-section">
+        </div>
+
+        <main class="main-content-no-sidebar">
+            <section class="verywell-quick-links">
+                <a href="condition-az.html" class="quick-link-card-verywell">
+                    <i class="fas fa-notes-medical"></i>
+                    <h3>Condition A-Z</h3>
+                    <p>Explore various health topics.</p>
+                </a>
+                <a href="practice.html" class="quick-link-card-verywell">
+                    <i class="fas fa-spa"></i>
+                    <h3>Wellness Practice</h3>
+                    <p>Improve your mental health and find calm.</p>
+                </a>
+                <a href="journal.html" class="quick-link-card-verywell">
+                    <i class="fas fa-book-open"></i>
+                    <h3>Journal</h3>
+                    <p>Write down your daily thoughts and feelings.</p>
+                </a>
+                <a href="quiz.html" class="quick-link-card-verywell">
+                    <i class="fas fa-vial-circle-check"></i>
+                    <h3>Quiz Section</h3>
+                    <p>Test your wellness knowledge.</p>
+                </a>
+                <a href="chat.html" class="quick-link-card-verywell">
+                    <i class="fas fa-comments"></i>
+                    <h3>Chat with AI</h3>
+                    <p>Talk with your wellness assistant.</p>
+                </a>
+                <a href="sleeptracker.html" class="quick-link-card-verywell">
+                    <i class="fas fa-bed"></i>
+                    <h3>Sleep Log</h3>
+                    <p>Track your nightly sleep patterns.</p>
+                </a>
+            </section>
+            <section id="dashboard-grid">
+                <div class="card card-check-in">
+                    <div class="card-header">
+                        <i class="fas fa-hand-sparkles"></i>
+                        <h3>Your Daily Check-in</h3>
+                    </div>
+                    <p id="daily-check-in-question">Loading your question...</p>
+                    <a href="question.html" class="card-button">Answer Now</a>
+                </div>
+                <div class="card card-recommendations">
+                    <div class="card-header">
+                        <i class="fas fa-star"></i>
+                        <h3>For You Today</h3>
+                    </div>
+                    <ul id="recommendations-list">
+                        <li>Loading recommendations...</li>
+                    </ul>
+                </div>
+                <div class="card card-sleep-analysis">
+                    <div class="card-header">
+                        <i class="fas fa-chart-bar"></i>
+                        <h3>Your Sleep Log </h3>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="dashboardSleepChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="sleepQualityPieChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.script.js"></script>
+    <div id="toast-notification"></div>
+</body>
+</html>

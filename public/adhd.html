@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADHD | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* MASTERPIECE ADHD CONDITION PAGE */
+        
+        body {
+            overflow-x: hidden;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(3, 164, 94, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.015) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(239, 246, 255, 0.3) 0%, rgba(245, 247, 250, 0.2) 100%);
+            animation: anxietyBackground 60s ease-in-out infinite;
+        }
+        
+        /* Spectacular header effects */
+        .main-header-centered {
+            position: relative;
+            background: linear-gradient(
+                135deg, 
+                var(--color-teal) 0%, 
+                var(--color-light-green) 50%,
+                var(--color-teal) 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            animation: headerGradientShift 8s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(3, 164, 94, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-header-centered::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: headerShine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Premium navigation */
+        .top-nav ul li {
+            animation: navItemSlide 1s ease-out both;
+        }
+        
+        .top-nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        .top-nav ul li:nth-child(2) { animation-delay: 0.2s; }
+        .top-nav ul li:nth-child(3) { animation-delay: 0.3s; }
+        .top-nav ul li:nth-child(4) { animation-delay: 0.4s; }
+        .top-nav ul li:nth-child(5) { animation-delay: 0.5s; }
+        .top-nav ul li:nth-child(6) { animation-delay: 0.6s; }
+        .top-nav ul li:nth-child(7) { animation-delay: 0.7s; }
+        
+        /* Spectacular main title */
+        .content-article header h1 {
+            background: linear-gradient(
+                135deg,
+                var(--color-teal) 0%,
+                #3b82f6 50%,
+                #a855f7 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: anxietyTitleGradient 8s ease-in-out infinite, titleEntrance 1.5s ease-out;
+            text-shadow: 0 4px 20px rgba(3, 164, 94, 0.3) !important;
+            position: relative;
+            display: inline-block;
+            font-size: 2.8rem !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .content-article header h1::after {
+            content: '🧠⚡';
+            position: absolute;
+            top: -12px;
+            right: -60px;
+            font-size: 1.8rem;
+            animation: adhdIconFloat 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 15px rgba(220, 38, 38, 0.3));
+        }
+        
+        .content-article header h1::before {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(
+                90deg,
+                #dc2626 0%,
+                #ef4444 50%,
+                #f56565 100%
+            );
+            background-size: 200% 100%;
+            animation: adhdTitleUnderline 6s ease-in-out infinite;
+            border-radius: 2px;
+        }
+        
+        /* Premium layout container */
+        .article-layout {
+            display: flex;
+            gap: 2.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            animation: layoutSlideIn 1.5s ease-out 1s both;
+            position: relative;
+        }
+        
+        .article-layout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 15% 25%, rgba(220, 38, 38, 0.006) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(239, 68, 68, 0.006) 0%, transparent 50%);
+            animation: articleParticles 35s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular table of contents */
+        .toc.card {
+            flex: 0 0 280px;
+            position: sticky;
+            top: 2rem;
+            height: fit-content;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(239, 246, 255, 0.8) 50%,
+                rgba(255, 255, 255, 0.9) 100%
+            ) !important;
+            backdrop-filter: blur(25px) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(59, 130, 246, 0.1) !important;
+            box-shadow: 
+                0 20px 50px rgba(59, 130, 246, 0.08),
+                0 8px 25px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+            animation: tocSlideIn 1.2s ease-out 1.2s both;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .toc.card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(220, 38, 38, 0.04),
+                transparent
+            );
+            animation: tocShimmer 8s ease-in-out infinite 2s;
+        }
+        
+        .toc.card h2 {
+            background: linear-gradient(135deg, var(--color-teal), #3b82f6) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            font-weight: 700 !important;
+            font-size: 1.4rem !important;
+            text-align: center !important;
+            margin-bottom: 1.5rem !important;
+            padding: 25px 25px 0 25px !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .toc ul {
+            position: relative;
+            z-index: 2;
+            list-style: none !important;
+            padding: 0 25px 25px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul li {
+            animation: tocItemSlide 1s ease-out both;
+            margin-bottom: 12px !important;
+        }
+        
+        .toc ul li:nth-child(1) { animation-delay: 1.5s; }
+        .toc ul li:nth-child(2) { animation-delay: 1.6s; }
+        .toc ul li:nth-child(3) { animation-delay: 1.7s; }
+        .toc ul li:nth-child(4) { animation-delay: 1.8s; }
+        .toc ul li:nth-child(5) { animation-delay: 1.9s; }
+        .toc ul li:nth-child(6) { animation-delay: 2.0s; }
+        
+        .toc ul li a {
+            display: block !important;
+            padding: 12px 20px !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.7) 0%,
+                rgba(239, 246, 255, 0.5) 100%
+            ) !important;
+            border-radius: 18px !important;
+            border: 1px solid rgba(220, 38, 38, 0.1) !important;
+            text-decoration: none !important;
+            color: #374151 !important;
+            font-weight: 500 !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+        }
+        
+        .toc ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(59, 130, 246, 0.08),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+        
+        .toc ul li a:hover {
+            transform: translateX(5px) scale(1.02) !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(254, 242, 242, 0.7) 100%
+            ) !important;
+            border-color: rgba(220, 38, 38, 0.25) !important;
+            box-shadow: 
+                0 8px 20px rgba(220, 38, 38, 0.1),
+                0 3px 10px rgba(0, 0, 0, 0.05) !important;
+            color: #dc2626 !important;
+        }
+        
+        .toc ul li a:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium main content area */
+        .content-main {
+            flex: 1;
+            animation: mainContentSlide 1.5s ease-out 1.5s both;
+            position: relative;
+        }
+        
+        .content-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 30%, rgba(220, 38, 38, 0.005) 0%, transparent 60%),
+                radial-gradient(circle at 75% 70%, rgba(239, 68, 68, 0.005) 0%, transparent 60%);
+            animation: mainContentParticles 45s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular section styling */
+        .content-main section {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(248, 249, 250, 0.7) 50%,
+                rgba(255, 255, 255, 0.85) 100%
+            ) !important;
+            backdrop-filter: blur(20px) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(59, 130, 246, 0.08) !important;
+            box-shadow: 
+                0 15px 40px rgba(59, 130, 246, 0.06),
+                0 5px 15px rgba(0, 0, 0, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            margin-bottom: 2.5rem !important;
+            padding: 2.5rem !important;
+            transition: all 0.6s ease !important;
+            position: relative !important;
+            overflow: hidden !important;
+        }
+        
+        .content-main section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(220, 38, 38, 0.03),
+                transparent
+            );
+            transition: left 1s ease;
+        }
+        
+        .content-main section:hover {
+            transform: translateY(-5px) scale(1.01) !important;
+            box-shadow: 
+                0 25px 60px rgba(220, 38, 38, 0.12),
+                0 8px 25px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            border-color: rgba(220, 38, 38, 0.15) !important;
+        }
+        
+        .content-main section:hover::before {
+            left: 100%;
+        }
+        
+        .content-main section h2 {
+            background: linear-gradient(135deg, var(--color-teal), #3b82f6, #a855f7) !important;
+            background-size: 200% 200% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: sectionTitleGradient 6s ease-in-out infinite;
+            font-weight: 700 !important;
+            font-size: 1.8rem !important;
+            margin-bottom: 1.5rem !important;
+            position: relative;
+        }
+        
+        .content-main section h3 {
+            color: var(--color-teal) !important;
+            font-weight: 600 !important;
+            font-size: 1.3rem !important;
+            margin: 2rem 0 1rem 0 !important;
+            position: relative;
+            padding-left: 25px !important;
+        }
+        
+        .content-main section h3::before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            color: #3b82f6 !important;
+            font-weight: bold;
+            animation: bulletPulse 3s ease-in-out infinite;
+        }
+        
+        .content-main section p {
+            line-height: 1.8 !important;
+            color: #374151 !important;
+            margin-bottom: 1.5rem !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section ul {
+            margin-left: 1.5rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+        
+        .content-main section ul li {
+            line-height: 1.7 !important;
+            color: #374151 !important;
+            margin-bottom: 0.8rem !important;
+            position: relative;
+            padding-left: 15px !important;
+        }
+        
+        .content-main section ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--color-teal) !important;
+            font-weight: bold;
+            animation: bulletPulse 3s ease-in-out infinite;
+        }
+        
+        /* MASTERPIECE KEYFRAMES */
+        @keyframes anxietyBackground {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 50% 0%, 0% 0%; }
+            25% { background-position: 50% 50%, 50% 100%, 100% 50%, 25% 25%; }
+            50% { background-position: 100% 100%, 0% 50%, 50% 100%, 50% 50%; }
+            75% { background-position: 50% 50%, 50% 0%, 0% 50%, 75% 75%; }
+        }
+        
+        @keyframes headerGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(300%) rotate(45deg); }
+        }
+        
+        @keyframes navItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes anxietyTitleGradient {
+            0% { background-position: 0% 50%; }
+            33% { background-position: 50% 0%; }
+            66% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.8);
+                filter: blur(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes anxietyIconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-10px) rotate(10deg) scale(1.05); }
+            66% { transform: translateY(5px) rotate(-5deg) scale(0.98); }
+        }
+        
+                @keyframes anxietyTitleUnderline {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes layoutSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                filter: blur(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes articleParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+        
+        @keyframes tocSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.9) rotateY(-10deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+            }
+        }
+        
+        @keyframes tocShimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        @keyframes tocItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        
+        @keyframes mainContentSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes mainContentParticles {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(10px, -10px) rotate(180deg); }
+        }
+        
+        @keyframes sectionTitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes bulletPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        /* Responsive masterpiece */
+        @media (max-width: 768px) {
+            .article-layout {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1rem;
+            }
+            
+            .toc.card {
+                position: static !important;
+                order: -1;
+            }
+            
+            .content-article header h1::after {
+                right: -40px;
+                font-size: 1.4rem;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="brand-logo">
+                    <h2>Clario</h2>
+                </div>
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="index.html" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    <li class="dropdown active">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content-no-sidebar">
+            <div class="content-article">
+                <header>
+                    <h1>Understanding ADHD</h1>
+                </header>
+
+                <div class="article-layout">
+                    <nav class="toc card">
+                        <h2>Table of Contents</h2>
+                        <ul>
+                            <li><a href="#intro">Introduction</a></li>
+                            <li><a href="#types">Types of ADHD</a></li>
+                            <li><a href="#symptoms">Symptoms</a></li>
+                            <li><a href="#causes">Causes</a></li>
+                            <li><a href="#diagnosis">Diagnosis</a></li>
+                            <li><a href="#treatment">Treatment</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="content-main">
+                        <section id="intro">
+                            <h2>Introduction</h2>
+                            <p>Attention Deficit Hyperactivity Disorder (ADHD) is a neurodevelopmental condition characterized by persistent patterns of inattention, hyperactivity, and impulsivity that interfere with functioning or development. ADHD affects millions of children and adults worldwide, presenting unique challenges in academic, work, and social environments. While often misunderstood as simply a lack of focus or discipline, ADHD is a complex neurobiological condition with distinct patterns of brain activity and development.</p>
+                            <p>Understanding ADHD requires recognizing that it's not a character flaw or result of poor parenting, but rather a legitimate medical condition that affects executive functioning, attention regulation, and impulse control. With proper diagnosis, treatment, and support, individuals with ADHD can lead successful and fulfilling lives.</p>
+                        </section>
+
+                        <section id="types">
+                            <h2>Types of ADHD</h2>
+                            <p>ADHD is classified into three primary presentations based on the predominant symptoms:</p>
+                            
+                            <h3>Predominantly Inattentive Presentation</h3>
+                            <p>Individuals with this presentation primarily struggle with attention and focus rather than hyperactivity. They may appear daydreamy, easily distracted, and have difficulty organizing tasks and activities. This presentation is often underdiagnosed, particularly in girls and women.</p>
+                            
+                            <h3>Predominantly Hyperactive-Impulsive Presentation</h3>
+                            <p>This presentation is characterized by excessive hyperactivity and impulsivity with fewer attention problems. Individuals may appear restless, talk excessively, interrupt others, and have difficulty waiting their turn.</p>
+                            
+                            <h3>Combined Presentation</h3>
+                            <p>The most common presentation, where individuals exhibit significant symptoms of both inattention and hyperactivity-impulsivity. This presentation typically receives the most attention and research focus.</p>
+                        </section>
+
+                        <section id="symptoms">
+                            <h2>Symptoms</h2>
+                            <p>ADHD symptoms vary between individuals and can change over time. Symptoms are organized into two main categories:</p>
+                            
+                            <h3>Inattention Symptoms</h3>
+                            <ul>
+                                <li>Difficulty sustaining attention in tasks or play activities</li>
+                                <li>Frequent careless mistakes in schoolwork or other activities</li>
+                                <li>Appears not to listen when spoken to directly</li>
+                                <li>Fails to follow through on instructions or finish tasks</li>
+                                <li>Difficulty organizing tasks and activities</li>
+                                <li>Avoids tasks requiring sustained mental effort</li>
+                                <li>Often loses things necessary for tasks</li>
+                                <li>Easily distracted by extraneous stimuli</li>
+                                <li>Forgetful in daily activities</li>
+                            </ul>
+                            
+                            <h3>Hyperactivity-Impulsivity Symptoms</h3>
+                            <ul>
+                                <li>Fidgets with hands or feet or squirms in seat</li>
+                                <li>Leaves seat when remaining seated is expected</li>
+                                <li>Runs or climbs excessively in inappropriate situations</li>
+                                <li>Unable to play or engage in leisure activities quietly</li>
+                                <li>Acts as if "driven by a motor"</li>
+                                <li>Talks excessively</li>
+                                <li>Blurts out answers before questions are completed</li>
+                                <li>Has difficulty waiting their turn</li>
+                                <li>Interrupts or intrudes on others</li>
+                            </ul>
+                        </section>
+
+                        <section id="causes">
+                            <h2>Causes</h2>
+                            <p>ADHD is a complex condition with multiple contributing factors:</p>
+                            
+                            <h3>Genetic Factors</h3>
+                            <p>ADHD has a strong genetic component, with heritability estimates ranging from 70-80%. Family studies show that ADHD runs in families, and several genes have been identified as potential contributors to the condition.</p>
+                            
+                            <h3>Brain Structure and Function</h3>
+                            <p>Neuroimaging studies reveal differences in brain structure and activity in individuals with ADHD, particularly in areas responsible for executive functioning, attention, and impulse control, including the prefrontal cortex and basal ganglia.</p>
+                            
+                            <h3>Environmental Factors</h3>
+                            <p>While genetics play the primary role, environmental factors may contribute to ADHD development or severity, including prenatal exposure to alcohol or tobacco, premature birth, low birth weight, and early brain injury.</p>
+                        </section>
+
+                        <section id="diagnosis">
+                            <h2>Diagnosis</h2>
+                            <p>ADHD diagnosis involves a comprehensive evaluation process:</p>
+                            
+                            <h3>Clinical Assessment</h3>
+                            <p>A qualified healthcare provider conducts interviews with the individual and family members, reviews medical history, and uses standardized rating scales to assess symptoms across different settings.</p>
+                            
+                            <h3>Diagnostic Criteria</h3>
+                            <p>The diagnosis follows specific criteria from the DSM-5, requiring symptoms to be present before age 12, occur in multiple settings, significantly impair functioning, and not be better explained by another condition.</p>
+                            
+                            <h3>Ruling Out Other Conditions</h3>
+                            <p>The evaluation process includes ruling out other conditions that may mimic ADHD symptoms, such as anxiety disorders, learning disabilities, mood disorders, or medical conditions affecting attention and behavior.</p>
+                        </section>
+
+                        <section id="treatment">
+                            <h2>Treatment</h2>
+                            <p>Effective ADHD treatment typically involves a multimodal approach:</p>
+                            
+                            <h3>Medication</h3>
+                            <p>Stimulant medications (like methylphenidate and amphetamines) are often the first-line treatment, showing effectiveness in 70-80% of individuals. Non-stimulant options are also available for those who don't respond well to stimulants.</p>
+                            
+                            <h3>Behavioral Therapy</h3>
+                            <p>Behavioral interventions help develop coping strategies, organizational skills, and improve behavior management. These may include cognitive-behavioral therapy, parent training, and school-based interventions.</p>
+                            
+                            <h3>Educational Support</h3>
+                            <p>Academic accommodations and support services help students with ADHD succeed in educational settings. These may include extended time for tests, preferential seating, and modified assignments.</p>
+                            
+                            <h3>Lifestyle Management</h3>
+                            <p>Regular exercise, adequate sleep, healthy nutrition, and stress management techniques can significantly improve ADHD symptoms and overall functioning.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard.script.js"></script>
+    <div id="toast-notification"></div>
+</body>
+</html>

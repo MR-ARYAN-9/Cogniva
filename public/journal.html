@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link rel="stylesheet" href="journal-intro.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="header-scroll.js" defer></script>
+    <script src="dashboard.script.js" defer></script>
+    <style>
+        /* MASTERPIECE JOURNAL EXPERIENCE */
+        
+        body {
+            overflow-x: hidden;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(3, 164, 94, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(114, 189, 70, 0.02) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(248, 249, 250, 0.5) 0%, rgba(255, 255, 255, 0.3) 100%);
+            animation: journalBackground 35s ease-in-out infinite;
+        }
+        
+        /* Clean header matching dashboard theme */
+        .main-header-centered {
+            position: relative;
+            background: white !important;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
+        }
+        
+        /* Remove shine effect for clean look */
+        .main-header-centered::before {
+            display: none;
+        }
+        
+        /* Premium navigation */
+        .top-nav ul li {
+            animation: navItemSlide 1s ease-out both;
+        }
+        
+        .top-nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        .top-nav ul li:nth-child(2) { animation-delay: 0.2s; }
+        .top-nav ul li:nth-child(3) { animation-delay: 0.3s; }
+        .top-nav ul li:nth-child(4) { animation-delay: 0.4s; }
+        .top-nav ul li:nth-child(5) { animation-delay: 0.5s; }
+        .top-nav ul li:nth-child(6) { animation-delay: 0.6s; }
+        .top-nav ul li:nth-child(7) { animation-delay: 0.7s; }
+        .top-nav ul li:nth-child(8) { animation-delay: 0.8s; }
+        
+        .top-nav ul li.active a {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) !important;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-2px) scale(1.05) !important;
+            animation: activeNavGlow 3s ease-in-out infinite;
+        }
+        
+        /* Spectacular page title */
+        .page-title {
+            background: linear-gradient(
+                135deg,
+                var(--color-teal) 0%,
+                var(--color-light-green) 50%,
+                var(--color-teal) 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: titleGradientShift 6s ease-in-out infinite, titleEntrance 1.5s ease-out;
+            text-shadow: 0 4px 20px rgba(3, 164, 94, 0.3) !important;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-teal), var(--color-light-green), var(--color-teal));
+            border-radius: 2px;
+            animation: titleUnderline 3s ease-in-out infinite;
+        }
+        
+        /* Premium journal center image */
+        .journal-center-image {
+            animation: imageSlideIn 1.5s ease-out 0.8s both !important;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            filter: drop-shadow(0 15px 35px rgba(3, 164, 94, 0.15)) !important;
+            border-radius: 25px !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .journal-center-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(3, 164, 94, 0.05) 0%,
+                transparent 50%,
+                rgba(114, 189, 70, 0.05) 100%
+            );
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            pointer-events: none;
+        }
+        
+        .journal-center-image:hover {
+            transform: scale(1.02) rotate(1deg) !important;
+            filter: drop-shadow(0 25px 50px rgba(3, 164, 94, 0.25)) !important;
+        }
+        
+        .journal-center-image:hover::before {
+            opacity: 1;
+        }
+        
+        /* Premium journal intro */
+        .journal-intro {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(248, 249, 250, 0.6) 100%
+            ) !important;
+            backdrop-filter: blur(20px) !important;
+            border-radius: 30px !important;
+            border: 2px solid rgba(3, 164, 94, 0.1) !important;
+            box-shadow: 
+                0 20px 60px rgba(0, 0, 0, 0.08),
+                0 8px 25px rgba(3, 164, 94, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            animation: journalIntroSlideIn 1.5s ease-out 1.2s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .journal-intro::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(3, 164, 94, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(114, 189, 70, 0.02) 0%, transparent 50%);
+            animation: introParticles 25s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .journal-intro p {
+            animation: textFadeInUp 1s ease-out both;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .journal-intro p:nth-child(1) { animation-delay: 1.5s; }
+        .journal-intro p:nth-child(2) { animation-delay: 1.7s; }
+        .journal-intro p:nth-child(3) { animation-delay: 1.9s; }
+        .journal-intro p:nth-child(4) { animation-delay: 2.1s; }
+        
+        .journal-intro .highlight {
+            background: linear-gradient(135deg, #a78bfa, #06b6d4) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: highlightGradientShift 4s ease-in-out infinite;
+            font-weight: 600 !important;
+            position: relative;
+        }
+        
+        .journal-intro .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #a78bfa, #06b6d4, #a78bfa);
+            border-radius: 1px;
+            animation: highlightUnderline 3s ease-in-out infinite;
+        }
+        
+        /* Premium content grid */
+        .content-grid {
+            animation: gridSlideIn 1.5s ease-out 1.5s both;
+        }
+        
+        /* Spectacular cards */
+        .card {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(248, 249, 250, 0.7) 100%
+            ) !important;
+            backdrop-filter: blur(25px) !important;
+            border-radius: 30px !important;
+            border: 2px solid rgba(3, 164, 94, 0.12) !important;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.08),
+                0 10px 30px rgba(3, 164, 94, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            animation: cardSlideUp 1.5s ease-out both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:nth-child(1) { animation-delay: 1.8s; }
+        .card:nth-child(2) { animation-delay: 2.1s; }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(3, 164, 94, 0.02) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(114, 189, 70, 0.02) 0%, transparent 50%);
+            animation: cardParticles 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .card:hover {
+            transform: translateY(-12px) scale(1.02) !important;
+            box-shadow: 
+                0 35px 90px rgba(3, 164, 94, 0.15),
+                0 15px 40px rgba(0, 0, 0, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(3, 164, 94, 0.25) !important;
+        }
+        
+        /* Premium card headers */
+        .card-header {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .card-header i {
+            background: linear-gradient(135deg, var(--color-teal), var(--color-light-green)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: iconPulse 3s ease-in-out infinite;
+            transition: all 0.3s ease !important;
+            filter: drop-shadow(0 2px 8px rgba(3, 164, 94, 0.3)) !important;
+        }
+        
+        .card-header:hover i {
+            transform: rotate(15deg) scale(1.2) !important;
+            animation: iconSpin 2s ease-in-out infinite;
+        }
+        
+        .card-header h3 {
+            background: linear-gradient(135deg, var(--color-teal), var(--color-light-green)) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: cardTitleGradient 6s ease-in-out infinite;
+        }
+        
+        /* Spectacular form styling */
+        .log-sleep-form {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .form-group {
+            animation: formGroupSlide 1s ease-out both;
+            position: relative;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 2.2s; }
+        .form-group:nth-child(2) { animation-delay: 2.4s; }
+        
+        .form-group label {
+            background: linear-gradient(135deg, #333, #555) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            font-weight: 600 !important;
+            animation: labelGlow 4s ease-in-out infinite;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.8) 0%,
+                rgba(248, 249, 250, 0.6) 100%
+            ) !important;
+            backdrop-filter: blur(10px) !important;
+            border: 2px solid rgba(3, 164, 94, 0.1) !important;
+            border-radius: 15px !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            box-shadow: 
+                0 4px 15px rgba(0, 0, 0, 0.05),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            position: relative;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none !important;
+            border-color: rgba(3, 164, 94, 0.4) !important;
+            transform: scale(1.02) !important;
+            box-shadow: 
+                0 8px 25px rgba(3, 164, 94, 0.15),
+                0 4px 15px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(248, 249, 250, 0.8) 100%
+            ) !important;
+        }
+        
+        .form-group textarea {
+            resize: vertical !important;
+            min-height: 150px !important;
+            font-family: 'Poppins', sans-serif !important;
+            line-height: 1.6 !important;
+        }
+        
+        .form-group textarea:focus {
+            animation: textareaGlow 2s ease-in-out infinite;
+        }
+        
+        /* Premium submit button */
+        .log-sleep-form button[type="submit"] {
+            background: linear-gradient(
+                135deg,
+                var(--color-teal) 0%,
+                var(--color-light-green) 100%
+            ) !important;
+            border: none !important;
+            border-radius: 20px !important;
+            padding: 15px 40px !important;
+            color: white !important;
+            font-weight: 600 !important;
+            font-size: 16px !important;
+            box-shadow: 
+                0 8px 25px rgba(3, 164, 94, 0.3),
+                0 3px 10px rgba(0, 0, 0, 0.1) !important;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) !important;
+            animation: buttonEntrance 1s ease-out 2.6s both;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .log-sleep-form button[type="submit"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.3),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+        
+        .log-sleep-form button[type="submit"]:hover {
+            transform: translateY(-4px) scale(1.05) !important;
+            box-shadow: 
+                0 15px 40px rgba(3, 164, 94, 0.4),
+                0 6px 20px rgba(0, 0, 0, 0.15) !important;
+            animation: submitButtonPulse 2s ease-in-out infinite;
+        }
+        
+        .log-sleep-form button[type="submit"]:hover::before {
+            left: 100%;
+        }
+        
+        .log-sleep-form button[type="submit"]:active {
+            transform: translateY(-2px) scale(1.02) !important;
+            animation: submitButtonClick 0.2s ease-out;
+        }
+        
+        /* Premium past entries container */
+        #past-entries-container {
+            position: relative;
+            z-index: 2;
+            animation: entriesSlideIn 1s ease-out 2.8s both;
+        }
+        
+        #past-entries-container p {
+            color: #666 !important;
+            font-style: italic !important;
+            animation: loadingText 2s ease-in-out infinite;
+        }
+        
+        /* MASTERPIECE KEYFRAMES */
+        @keyframes journalBackground {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 0% 0%; }
+            33% { background-position: 100% 0%, 0% 100%, 33% 33%; }
+            66% { background-position: 100% 100%, 0% 0%, 66% 66%; }
+        }
+        
+        @keyframes headerGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(300%) rotate(45deg); }
+        }
+        
+        @keyframes navItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes activeNavGlow {
+            0%, 100% { 
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                box-shadow: 0 6px 25px rgba(255, 255, 255, 0.5), 0 0 20px rgba(3, 164, 94, 0.3);
+            }
+        }
+        
+        @keyframes titleGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.9);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes titleUnderline {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.1); }
+        }
+        
+        @keyframes imageSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.9);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes journalIntroSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                filter: blur(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes introParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(180deg); }
+        }
+        
+        @keyframes textFadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes highlightGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes highlightUnderline {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(1.05); }
+        }
+        
+        @keyframes gridSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(30px) scale(0.98);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes cardSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95) rotateX(-10deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1) rotateX(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes cardParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(180deg); }
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes iconSpin {
+            0% { transform: rotate(15deg) scale(1.2); }
+            50% { transform: rotate(30deg) scale(1.3); }
+            100% { transform: rotate(15deg) scale(1.2); }
+        }
+        
+        @keyframes cardTitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes formGroupSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-30px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+        
+        @keyframes labelGlow {
+            0%, 100% { filter: drop-shadow(0 1px 3px rgba(3, 164, 94, 0.2)); }
+            50% { filter: drop-shadow(0 2px 6px rgba(3, 164, 94, 0.4)); }
+        }
+        
+        @keyframes textareaGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 8px 25px rgba(3, 164, 94, 0.15),
+                    0 4px 15px rgba(0, 0, 0, 0.08);
+            }
+            50% { 
+                box-shadow: 
+                    0 12px 35px rgba(3, 164, 94, 0.2),
+                    0 6px 20px rgba(0, 0, 0, 0.1);
+            }
+        }
+        
+        @keyframes buttonEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes submitButtonPulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 15px 40px rgba(3, 164, 94, 0.4),
+                    0 6px 20px rgba(0, 0, 0, 0.15);
+            }
+            50% { 
+                box-shadow: 
+                    0 20px 50px rgba(3, 164, 94, 0.5),
+                    0 8px 25px rgba(0, 0, 0, 0.2);
+            }
+        }
+        
+        @keyframes submitButtonClick {
+            0% { transform: translateY(-4px) scale(1.05); }
+            50% { transform: translateY(-2px) scale(1.02); }
+            100% { transform: translateY(-4px) scale(1.05); }
+        }
+        
+        @keyframes entriesSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes loadingText {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        /* Responsive masterpiece */
+        @media (max-width: 768px) {
+            .main-header-centered::before { display: none; }
+            .journal-intro::before { display: none; }
+            .card::before { display: none; }
+            .log-sleep-form button[type="submit"]::before { display: none; }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="#" id="logout-btn" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div class="brand-logo main-logo">
+                <img src="images/clario.png" alt="Clario Brain Logo " class="logo-img">
+            </div> 
+            <nav class="top-nav">
+                <ul>
+                    <li class="nav-logo">
+                        <img src="images/clario.png" alt="Clario Brain Logo" class="logo-img-small">
+                    </li>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    <li class="dropdown">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                            <li><a href="face-analysis.html"><i class="fas fa-user-astronaut"></i> Face Analysis</a></li>
+                        </ul>
+                    </li>
+                    <li class="active"><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="main-content-no-sidebar">
+            <div class="content-container-centered">
+                <h1 class="page-title">Your Private Journal</h1>
+                <img src="images/journal-image.jpg" alt="Journal writing" class="journal-center-image" />
+                <div class="journal-intro">
+                    <p>📖 Your Journal - A Safe Space for Your Thoughts ✨</p>
+                    <p>Writing in your journal is more than putting words on a page—it's an act of self-discovery and healing. It's your personal sanctuary, where you can freely express your feelings, release what weighs on your heart, and celebrate the little victories of your journey.</p>
+                    <p>Each entry is a step toward understanding yourself better, building resilience, and finding clarity in moments of doubt. Journaling allows you to transform your worries into wisdom, your dreams into goals, and your reflections into growth.</p>
+                    <p class="highlight">🌱 Every word you write is a seed planted for a stronger, brighter, and more mindful you.</p>
+                </div>
+                
+                <div class="content-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-pencil-alt"></i>
+                            <h3>New Entry</h3>
+                        </div>
+                        <form id="journal-form" class="log-sleep-form">
+                            <div class="form-group">
+                                <label for="journal-title">Title:</label>
+                                <input type="text" id="journal-title" placeholder="e.g., A Good Day" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="journal-content">Content:</label>
+                                <textarea id="journal-content" rows="10" placeholder="Write your thoughts here..." required></textarea>
+                            </div>
+                            <button type="submit">Save Entry</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <i class="fas fa-book-open"></i>
+                            <h3>Past Entries</h3>
+                        </div>
+                        <div id="past-entries-container">
+                            <p>Loading your journal entries...</p> </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast-notification"></div>
+    <script src="journal.js" defer></script>
+</body>
+</html>

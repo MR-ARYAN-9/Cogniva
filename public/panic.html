@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panic Disorder | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* MASTERPIECE PANIC DISORDER CONDITION PAGE */
+        
+        body {
+            overflow-x: hidden;
+            background: 
+                radial-gradient(circle at 35% 25%, rgba(239, 68, 68, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 65% 75%, rgba(245, 101, 101, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 50% 10%, rgba(220, 38, 38, 0.015) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(255, 242, 242, 0.3) 0%, rgba(254, 243, 243, 0.2) 100%);
+            animation: panicBackground 62s ease-in-out infinite;
+        }
+        
+        /* Spectacular header effects */
+        .main-header-centered {
+            position: relative;
+            background: linear-gradient(
+                135deg, 
+                #ef4444 0%, 
+                #f56565 50%,
+                #ef4444 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            animation: headerGradientShift 8s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(239, 68, 68, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-header-centered::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: headerShine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Premium navigation */
+        .top-nav ul li {
+            animation: navItemSlide 1s ease-out both;
+        }
+        
+        .top-nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        .top-nav ul li:nth-child(2) { animation-delay: 0.2s; }
+        .top-nav ul li:nth-child(3) { animation-delay: 0.3s; }
+        .top-nav ul li:nth-child(4) { animation-delay: 0.4s; }
+        .top-nav ul li:nth-child(5) { animation-delay: 0.5s; }
+        .top-nav ul li:nth-child(6) { animation-delay: 0.6s; }
+        .top-nav ul li:nth-child(7) { animation-delay: 0.7s; }
+        
+        .top-nav ul li.active a {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) !important;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-2px) scale(1.05) !important;
+            animation: activeNavGlow 3s ease-in-out infinite;
+        }
+        
+        /* Spectacular main title */
+        .content-article header h1 {
+            background: linear-gradient(
+                135deg,
+                #ef4444 0%,
+                #f56565 40%,
+                #dc2626 80%,
+                #b91c1c 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: panicTitleGradient 8s ease-in-out infinite, titleEntrance 1.5s ease-out;
+            text-shadow: 0 4px 20px rgba(239, 68, 68, 0.3) !important;
+            position: relative;
+            display: inline-block;
+            font-size: 2.8rem !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .content-article header h1::after {
+            content: '⚡❤️';
+            position: absolute;
+            top: -12px;
+            right: -70px;
+            font-size: 1.8rem;
+            animation: panicIconFloat 6s ease-in-out infinite;
+        }
+        
+        .content-article header h1::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ef4444, #f56565, #dc2626, #ef4444);
+            background-size: 300% 100%;
+            border-radius: 3px;
+            animation: panicTitleUnderline 6s ease-in-out infinite;
+        }
+        
+        /* Premium article layout */
+        .article-layout {
+            animation: layoutSlideIn 1.5s ease-out 0.8s both;
+            position: relative;
+        }
+        
+        .article-layout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(239, 68, 68, 0.008) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(245, 101, 101, 0.008) 0%, transparent 60%);
+            animation: articleParticles 40s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular TOC card */
+        .toc.card {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(255, 242, 242, 0.7) 50%,
+                rgba(255, 255, 255, 0.9) 100%
+            ) !important;
+            backdrop-filter: blur(25px) !important;
+            border-radius: 30px !important;
+            border: 2px solid rgba(245, 101, 101, 0.15) !important;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.06),
+                0 10px 30px rgba(245, 101, 101, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            animation: tocSlideIn 1.5s ease-out 1.2s both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+            position: sticky !important;
+            top: 20px !important;
+        }
+        
+        .toc.card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(245, 101, 101, 0.03) 0%, transparent 70%),
+                radial-gradient(circle at 70% 70%, rgba(239, 68, 68, 0.02) 0%, transparent 70%);
+            animation: tocParticles 30s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: 30px;
+        }
+        
+        .toc.card:hover {
+            transform: translateY(-8px) scale(1.01) !important;
+            box-shadow: 
+                0 35px 90px rgba(245, 101, 101, 0.12),
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(245, 101, 101, 0.25) !important;
+        }
+        
+        .toc h2 {
+            background: linear-gradient(135deg, #374151, #f56565) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: tocTitleGradient 6s ease-in-out infinite;
+            font-size: 1.3rem !important;
+            position: relative;
+            z-index: 2;
+            padding: 25px 25px 15px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul {
+            position: relative;
+            z-index: 2;
+            list-style: none !important;
+            padding: 0 25px 25px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul li {
+            animation: tocItemSlide 1s ease-out both;
+            margin-bottom: 12px !important;
+        }
+        
+        .toc ul li:nth-child(1) { animation-delay: 1.5s; }
+        .toc ul li:nth-child(2) { animation-delay: 1.6s; }
+        .toc ul li:nth-child(3) { animation-delay: 1.7s; }
+        .toc ul li:nth-child(4) { animation-delay: 1.8s; }
+        .toc ul li:nth-child(5) { animation-delay: 1.9s; }
+        
+        .toc ul li a {
+            display: block !important;
+            padding: 12px 20px !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.7) 0%,
+                rgba(255, 242, 242, 0.5) 100%
+            ) !important;
+            border-radius: 18px !important;
+            border: 1px solid rgba(245, 101, 101, 0.1) !important;
+            text-decoration: none !important;
+            color: #374151 !important;
+            font-weight: 500 !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+        }
+        
+        .toc ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(245, 101, 101, 0.08),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+        
+        .toc ul li a:hover {
+            transform: translateX(5px) scale(1.02) !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(255, 242, 242, 0.7) 100%
+            ) !important;
+            border-color: rgba(245, 101, 101, 0.25) !important;
+            box-shadow: 
+                0 8px 20px rgba(245, 101, 101, 0.1),
+                0 3px 10px rgba(0, 0, 0, 0.05) !important;
+            color: #f56565 !important;
+        }
+        
+        .toc ul li a:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium main content area */
+        .content-main {
+            animation: mainContentSlide 1.5s ease-out 1.5s both;
+            position: relative;
+        }
+        
+        .content-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 30%, rgba(239, 68, 68, 0.005) 0%, transparent 60%),
+                radial-gradient(circle at 75% 70%, rgba(245, 101, 101, 0.005) 0%, transparent 60%);
+            animation: mainContentParticles 45s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular section styling */
+        .content-main section {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(248, 249, 250, 0.7) 50%,
+                rgba(255, 255, 255, 0.85) 100%
+            ) !important;
+            backdrop-filter: blur(20px) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(245, 101, 101, 0.08) !important;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.04),
+                0 6px 20px rgba(245, 101, 101, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            padding: 35px !important;
+            margin-bottom: 30px !important;
+            animation: sectionSlideIn 1s ease-out both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-main section:nth-child(1) { animation-delay: 1.8s; }
+        .content-main section:nth-child(2) { animation-delay: 2.0s; }
+        .content-main section:nth-child(3) { animation-delay: 2.2s; }
+        .content-main section:nth-child(4) { animation-delay: 2.4s; }
+        .content-main section:nth-child(5) { animation-delay: 2.6s; }
+        
+        .content-main section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(239, 68, 68, 0.01) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(245, 101, 101, 0.01) 0%, transparent 60%);
+            animation: sectionParticles 35s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: 25px;
+        }
+        
+        .content-main section:hover {
+            transform: translateY(-5px) scale(1.005) !important;
+            box-shadow: 
+                0 25px 70px rgba(245, 101, 101, 0.08),
+                0 10px 30px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(245, 101, 101, 0.15) !important;
+        }
+        
+        /* Premium section headers */
+        .content-main section h2 {
+            background: linear-gradient(135deg, #374151, #f56565, #ef4444) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: sectionTitleGradient 8s ease-in-out infinite;
+            font-size: 1.8rem !important;
+            margin-bottom: 20px !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section h3 {
+            background: linear-gradient(135deg, #4b5563, #f56565) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: sectionSubtitleGradient 6s ease-in-out infinite;
+            font-size: 1.4rem !important;
+            margin: 25px 0 15px 0 !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Premium text content */
+        .content-main section p {
+            position: relative;
+            z-index: 2;
+            color: #374151 !important;
+            line-height: 1.7 !important;
+            font-size: 1.05rem !important;
+            margin-bottom: 20px !important;
+            animation: textFadeInUp 1s ease-out both;
+        }
+        
+        .content-main section ul {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section ul li {
+            color: #4b5563 !important;
+            line-height: 1.6 !important;
+            margin-bottom: 8px !important;
+            animation: listItemSlide 1s ease-out both;
+            position: relative;
+            padding-left: 25px !important;
+        }
+        
+        .content-main section ul li::before {
+            content: '❋';
+            position: absolute;
+            left: 0;
+            color: #f56565 !important;
+            font-weight: bold;
+            animation: bulletPulse 3s ease-in-out infinite;
+        }
+        
+        /* MASTERPIECE KEYFRAMES */
+        @keyframes panicBackground {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 50% 0%, 0% 0%; }
+            25% { background-position: 50% 50%, 50% 100%, 100% 50%, 25% 25%; }
+            50% { background-position: 100% 100%, 0% 50%, 50% 100%, 50% 50%; }
+            75% { background-position: 50% 50%, 50% 0%, 0% 50%, 75% 75%; }
+        }
+        
+        @keyframes headerGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(300%) rotate(45deg); }
+        }
+        
+        @keyframes navItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes activeNavGlow {
+            0%, 100% { 
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                box-shadow: 0 6px 25px rgba(255, 255, 255, 0.5), 0 0 20px rgba(239, 68, 68, 0.3);
+            }
+        }
+        
+        @keyframes panicTitleGradient {
+            0% { background-position: 0% 50%; }
+            25% { background-position: 25% 25%; }
+            50% { background-position: 75% 75%; }
+            75% { background-position: 100% 25%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.8);
+                filter: blur(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes panicIconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            20% { transform: translateY(-12px) rotate(45deg) scale(1.05); }
+            40% { transform: translateY(8px) rotate(-30deg) scale(0.95); }
+            60% { transform: translateY(-6px) rotate(25deg) scale(1.02); }
+            80% { transform: translateY(3px) rotate(-10deg) scale(0.98); }
+        }
+        
+        @keyframes panicTitleUnderline {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes layoutSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                filter: blur(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes articleParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+        
+        @keyframes tocSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.9) rotateY(-10deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes tocParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(180deg); }
+        }
+        
+        @keyframes tocTitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes tocItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px) scale(0.95);
+                filter: blur(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes mainContentSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) scale(0.95) rotateY(8deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes mainContentParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(180deg); }
+        }
+        
+        @keyframes sectionSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes sectionParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(180deg); }
+        }
+        
+        @keyframes sectionTitleGradient {
+            0% { background-position: 0% 50%; }
+            33% { background-position: 50% 0%; }
+            66% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes sectionSubtitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes textFadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes listItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bulletPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        /* Responsive masterpiece */
+        @media (max-width: 768px) {
+            .main-header-centered::before { display: none; }
+            .article-layout::before { display: none; }
+            .toc.card::before { display: none; }
+            .content-main::before { display: none; }
+            .content-main section::before { display: none; }
+            .toc ul li a::before { display: none; }
+            
+            .content-article header h1::after {
+                right: -40px;
+                font-size: 1.4rem;
+            }
+            
+            .toc.card {
+                position: static !important;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="brand-logo">
+                    <h2>Clario</h2>
+                </div>
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="index.html" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    <li class="dropdown active">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content-no-sidebar">
+            <div class="content-article">
+                <header>
+                    <h1>Understanding Panic Disorder</h1>
+                </header>
+
+                <div class="article-layout">
+                    <nav class="toc card">
+                        <h2>Table of Contents</h2>
+                        <ul>
+                            <li><a href="#intro">Introduction</a></li>
+                            <li><a href="#symptoms">Symptoms of a Panic Attack</a></li>
+                            <li><a href="#causes">Causes & Triggers</a></li>
+                            <li><a href="#diagnosis">Diagnosis</a></li>
+                            <li><a href="#treatment">Treatment & Coping</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="article-main-content">
+                        <section id="intro">
+                            <h2>Introduction</h2>
+                            <p>Panic disorder is a type of anxiety disorder characterized by recurrent and unexpected panic attacks. A panic attack is a sudden episode of intense fear that triggers severe physical reactions when there is no real danger or apparent cause. People with panic disorder live in fear of having another attack, which can lead them to avoid certain situations or places. This fear of fear, known as anticipatory anxiety, can be extremely disabling and significantly impact a person's quality of life. However, panic disorder is treatable, and seeking help is a crucial first step toward recovery.</p>
+                        </section>
+
+                        <section id="symptoms">
+                            <h2>Symptoms of a Panic Attack</h2>
+                            <p>Panic attacks typically begin suddenly, without warning. They can strike at any time — when you're driving a car, at the mall, sound asleep or in the middle of a business meeting. Symptoms of a panic attack usually peak within minutes and may include:</p>
+                            <ul>
+                                <li>A sense of impending doom or danger.</li>
+                                <li>Fear of loss of control or death.</li>
+                                <li>Rapid, pounding heart rate (palpitations).</li>
+                                <li>Sweating, trembling, or shaking.</li>
+                                <li>Shortness of breath or tightness in your throat.</li>
+                                <li>Chills or hot flashes.</li>
+                                <li>Nausea or abdominal cramping.</li>
+                                <li>Chest pain and dizziness.</li>
+                                <li>Numbness or tingling sensation.</li>
+                                <li>Feeling of unreality or detachment (derealization or depersonalization).</li>
+                            </ul>
+                            <p>One of the worst things about panic attacks is the intense fear that you'll have another one. This fear can be so severe that you avoid situations where they may occur.</p>
+                        </section>
+                        
+                        <section id="causes">
+                            <h2>Causes & Triggers</h2>
+                            <p>It's not known what causes panic attacks or panic disorder, but certain factors may play a role. These can include a combination of genetics, major life stress, and changes in the way parts of your brain function.</p>
+                             <ul>
+                                <li><strong>Genetics:</strong> If you have a close family member with panic disorder, you are more likely to develop it yourself.</li>
+                                <li><strong>Major Stress:</strong> Experiencing a severely stressful event, such as the death of a loved one, a serious illness, or a major life transition, can precede the onset of panic attacks.</li>
+                                <li><strong>Temperament:</strong> Individuals who have a temperament that is more sensitive to stress or prone to negative emotions may be at higher risk.</li>
+                                <li><strong>Brain Function:</strong> Some research suggests that an overactive "fight or flight" response may be involved. The brain's fear circuits can become overly sensitive, triggering a panic response even in the absence of a real threat.</li>
+                            </ul>
+                        </section>
+
+                        <section id="diagnosis">
+                            <h2>Diagnosis</h2>
+                            <p>A doctor or mental health professional must determine if you have panic disorder. After ruling out other medical conditions that can mimic panic symptoms (like heart or thyroid problems), you will likely undergo a psychological evaluation. To be diagnosed with panic disorder according to the DSM-5, you must experience recurrent, unexpected panic attacks, and at least one of the attacks has been followed by one month or more of persistent concern about having additional attacks or their consequences, and/or a significant maladaptive change in behavior related to the attacks (such as avoidance of certain situations).</p>
+                        </section>
+
+                        <section id="treatment">
+                            <h2>Treatment & Coping</h2>
+                            <p>Treatment can greatly reduce the intensity and frequency of your panic attacks and improve your function in daily life. The main treatment options are psychotherapy and medications, often used in combination.</p>
+                            
+                            <h3>Psychotherapy</h3>
+                            <p>Cognitive Behavioral Therapy (CBT) is considered one of the most effective forms of treatment for panic disorder. Your therapist can help you understand panic attacks and learn ways to cope. You may learn to recognize the physical sensations of panic as less threatening and challenge the fearful thoughts that fuel the attacks. Exposure therapy within CBT can also help you confront feared situations in a safe and controlled manner.</p>
+                            
+                            <h3>Medications</h3>
+                            <p>Medications can help reduce symptoms associated with panic attacks as well as depression. Several types of medication have been shown to be effective in managing symptoms of panic attacks, including Selective Serotonin Reuptake Inhibitors (SSRIs) and Serotonin and Norepinephrine Reuptake Inhibitors (SNRIs). In some cases, benzodiazepines may be prescribed for short-term, rapid relief of panic symptoms, but they are typically not recommended for long-term use.</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Floating Reading Progress Indicator -->
+        <div class="reading-progress-indicator">
+            <div class="progress-circle">
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-text">Reading</div>
+        </div>
+    </div>
+    <script src="dashboard.script.js"></script>
+    <div id="toast-notification"></div>
+</body>
+</html>

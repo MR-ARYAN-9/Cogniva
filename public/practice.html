@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wellness Practice | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link rel="stylesheet" href="practice.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="header-scroll.js" defer></script>
+    <script src="dashboard.script.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="#" id="logout-btn" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div class="brand-logo main-logo">
+                <img src="images/clario.png" alt="Clario Brain Logo " class="logo-img">
+            </div> 
+            <nav class="top-nav">
+                <ul>
+                    <li class="nav-logo">
+                        <img src="images/clario.png" alt="Clario Brain Logo" class="logo-img-small">
+                    </li>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    <li class="dropdown">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                            <li><a href="face-analysis.html"><i class="fas fa-user-astronaut"></i> Face Analysis</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer active"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="main-content-no-sidebar">
+            <header>
+                <h1 class="page-title">Wellness Practices</h1>
+            </header>
+            <div class="wellness-banner">
+                <div class="wellness-content">
+                    <h2>🌟 Wellness Practices – Nurture Your Mind, Body, and Spirit 🌟</h2>
+                    <p class="wellness-description">Discover simple yet powerful tools to bring balance, peace, and positivity into your daily life. Each practice is designed to help you reduce stress, improve focus, and cultivate a sense of inner calm. Whether you're seeking relaxation, clarity, or mindfulness, these practices empower you to take small steps toward a healthier, happier you.</p>
+                </div>
+                <div class="wellness-image">
+                    <img src="images/well.jpg" alt="Woman meditating surrounded by nature elements" class="banner-image">
+                </div>
+            </div>
+            <section class="verywell-quick-links">
+                 <a href="#" class="quick-link-card-verywell">
+                     <i class="fas fa-brain"></i>
+                     <h3>Guided Meditation</h3>
+                     <p>Follow along to calm your mind and reduce stress.</p>
+                 </a>
+                 <a href="#" class="quick-link-card-verywell">
+                     <i class="fas fa-wind"></i>
+                     <h3>Breathing Exercises</h3>
+                     <p>Techniques to control your breathing and find focus.</p>
+                 </a>
+                 <a href="#" class="quick-link-card-verywell">
+                     <i class="fas fa-leaf"></i>
+                     <h3>Mindfulness</h3>
+                     <p>Learn to stay present and aware of the moment.</p>
+                 </a>
+                 <a href="sleeptracker.html" class="quick-link-card-verywell">
+                     <i class="fas fa-bed"></i>
+                     <h3>Sleep Log</h3>
+                     <p>Track your nightly sleep patterns.</p>
+                 </a>
+            </section>
+        </main>
+    </div>
+    <div id="toast-notification"></div>
+</body>
+</html>

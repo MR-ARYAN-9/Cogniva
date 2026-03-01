@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anxiety | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        /* MASTERPIECE ANXIETY CONDITION PAGE */
+        
+        body {
+            overflow-x: hidden;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(3, 164, 94, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.02) 0%, transparent 40%),
+                radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.015) 0%, transparent 40%),
+                linear-gradient(135deg, rgba(239, 246, 255, 0.3) 0%, rgba(245, 247, 250, 0.2) 100%);
+            animation: anxietyBackground 60s ease-in-out infinite;
+        }
+        
+        /* Spectacular header effects */
+        .main-header-centered {
+            position: relative;
+            background: linear-gradient(
+                135deg, 
+                var(--color-teal) 0%, 
+                var(--color-light-green) 50%,
+                var(--color-teal) 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            animation: headerGradientShift 8s ease-in-out infinite;
+            box-shadow: 
+                0 8px 32px rgba(3, 164, 94, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-header-centered::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                45deg,
+                transparent 30%,
+                rgba(255, 255, 255, 0.1) 50%,
+                transparent 70%
+            );
+            animation: headerShine 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Premium navigation */
+        .top-nav ul li {
+            animation: navItemSlide 1s ease-out both;
+        }
+        
+        .top-nav ul li:nth-child(1) { animation-delay: 0.1s; }
+        .top-nav ul li:nth-child(2) { animation-delay: 0.2s; }
+        .top-nav ul li:nth-child(3) { animation-delay: 0.3s; }
+        .top-nav ul li:nth-child(4) { animation-delay: 0.4s; }
+        .top-nav ul li:nth-child(5) { animation-delay: 0.5s; }
+        .top-nav ul li:nth-child(6) { animation-delay: 0.6s; }
+        .top-nav ul li:nth-child(7) { animation-delay: 0.7s; }
+        
+        .top-nav ul li.active a {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)) !important;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3) !important;
+            transform: translateY(-2px) scale(1.05) !important;
+            animation: activeNavGlow 3s ease-in-out infinite;
+        }
+        
+        /* Spectacular main title */
+        .content-article header h1 {
+            background: linear-gradient(
+                135deg,
+                var(--color-teal) 0%,
+                #3b82f6 50%,
+                #a855f7 100%
+            ) !important;
+            background-size: 200% 200% !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            animation: anxietyTitleGradient 8s ease-in-out infinite, titleEntrance 1.5s ease-out;
+            text-shadow: 0 4px 20px rgba(3, 164, 94, 0.3) !important;
+            position: relative;
+            display: inline-block;
+            font-size: 2.8rem !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .content-article header h1::after {
+            content: '🧘‍♀️💙';
+            position: absolute;
+            top: -12px;
+            right: -70px;
+            font-size: 1.8rem;
+            animation: anxietyIconFloat 6s ease-in-out infinite;
+        }
+        
+        .content-article header h1::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--color-teal), #3b82f6, #a855f7, var(--color-teal));
+            background-size: 300% 100%;
+            border-radius: 3px;
+            animation: anxietyTitleUnderline 6s ease-in-out infinite;
+        }
+        
+        /* Premium article layout */
+        .article-layout {
+            animation: layoutSlideIn 1.5s ease-out 0.8s both;
+            position: relative;
+        }
+        
+        .article-layout::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(3, 164, 94, 0.008) 0%, transparent 60%),
+                radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.008) 0%, transparent 60%);
+            animation: articleParticles 40s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular TOC card */
+        .toc.card {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.95) 0%,
+                rgba(239, 246, 255, 0.7) 50%,
+                rgba(255, 255, 255, 0.9) 100%
+            ) !important;
+            backdrop-filter: blur(25px) !important;
+            border-radius: 30px !important;
+            border: 2px solid rgba(59, 130, 246, 0.15) !important;
+            box-shadow: 
+                0 25px 70px rgba(0, 0, 0, 0.06),
+                0 10px 30px rgba(59, 130, 246, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+            animation: tocSlideIn 1.5s ease-out 1.2s both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+            position: sticky !important;
+            top: 20px !important;
+        }
+        
+        .toc.card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.03) 0%, transparent 70%),
+                radial-gradient(circle at 70% 70%, rgba(168, 85, 247, 0.02) 0%, transparent 70%);
+            animation: tocParticles 30s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: 30px;
+        }
+        
+        .toc.card:hover {
+            transform: translateY(-8px) scale(1.01) !important;
+            box-shadow: 
+                0 35px 90px rgba(59, 130, 246, 0.12),
+                0 15px 40px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(59, 130, 246, 0.25) !important;
+        }
+        
+        .toc h2 {
+            background: linear-gradient(135deg, #374151, #3b82f6) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: tocTitleGradient 6s ease-in-out infinite;
+            font-size: 1.3rem !important;
+            position: relative;
+            z-index: 2;
+            padding: 25px 25px 15px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul {
+            position: relative;
+            z-index: 2;
+            list-style: none !important;
+            padding: 0 25px 25px 25px !important;
+            margin: 0 !important;
+        }
+        
+        .toc ul li {
+            animation: tocItemSlide 1s ease-out both;
+            margin-bottom: 12px !important;
+        }
+        
+        .toc ul li:nth-child(1) { animation-delay: 1.5s; }
+        .toc ul li:nth-child(2) { animation-delay: 1.6s; }
+        .toc ul li:nth-child(3) { animation-delay: 1.7s; }
+        .toc ul li:nth-child(4) { animation-delay: 1.8s; }
+        .toc ul li:nth-child(5) { animation-delay: 1.9s; }
+        .toc ul li:nth-child(6) { animation-delay: 2.0s; }
+        
+        .toc ul li a {
+            display: block !important;
+            padding: 12px 20px !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.7) 0%,
+                rgba(239, 246, 255, 0.5) 100%
+            ) !important;
+            border-radius: 18px !important;
+            border: 1px solid rgba(59, 130, 246, 0.1) !important;
+            text-decoration: none !important;
+            color: #374151 !important;
+            font-weight: 500 !important;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative !important;
+            overflow: hidden !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03) !important;
+        }
+        
+        .toc ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(59, 130, 246, 0.08),
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+        
+        .toc ul li a:hover {
+            transform: translateX(5px) scale(1.02) !important;
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(239, 246, 255, 0.7) 100%
+            ) !important;
+            border-color: rgba(59, 130, 246, 0.25) !important;
+            box-shadow: 
+                0 8px 20px rgba(59, 130, 246, 0.1),
+                0 3px 10px rgba(0, 0, 0, 0.05) !important;
+            color: #3b82f6 !important;
+        }
+        
+        .toc ul li a:hover::before {
+            left: 100%;
+        }
+        
+        /* Premium main content area */
+        .content-main {
+            animation: mainContentSlide 1.5s ease-out 1.5s both;
+            position: relative;
+        }
+        
+        .content-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 25% 30%, rgba(3, 164, 94, 0.005) 0%, transparent 60%),
+                radial-gradient(circle at 75% 70%, rgba(59, 130, 246, 0.005) 0%, transparent 60%);
+            animation: mainContentParticles 45s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        /* Spectacular section styling */
+        .content-main section {
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.9) 0%,
+                rgba(248, 249, 250, 0.7) 50%,
+                rgba(255, 255, 255, 0.85) 100%
+            ) !important;
+            backdrop-filter: blur(20px) !important;
+            border-radius: 25px !important;
+            border: 2px solid rgba(3, 164, 94, 0.08) !important;
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.04),
+                0 6px 20px rgba(3, 164, 94, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+            padding: 35px !important;
+            margin-bottom: 30px !important;
+            animation: sectionSlideIn 1s ease-out both;
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.320, 1) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .content-main section:nth-child(1) { animation-delay: 1.8s; }
+        .content-main section:nth-child(2) { animation-delay: 2.0s; }
+        .content-main section:nth-child(3) { animation-delay: 2.2s; }
+        .content-main section:nth-child(4) { animation-delay: 2.4s; }
+        .content-main section:nth-child(5) { animation-delay: 2.6s; }
+        .content-main section:nth-child(6) { animation-delay: 2.8s; }
+        
+        .content-main section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(3, 164, 94, 0.01) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.01) 0%, transparent 60%);
+            animation: sectionParticles 35s ease-in-out infinite;
+            pointer-events: none;
+            border-radius: 25px;
+        }
+        
+        .content-main section:hover {
+            transform: translateY(-5px) scale(1.005) !important;
+            box-shadow: 
+                0 25px 70px rgba(3, 164, 94, 0.08),
+                0 10px 30px rgba(0, 0, 0, 0.06),
+                inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+            border-color: rgba(3, 164, 94, 0.15) !important;
+        }
+        
+        /* Premium section headers */
+        .content-main section h2 {
+            background: linear-gradient(135deg, #374151, var(--color-teal), #3b82f6) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: sectionTitleGradient 8s ease-in-out infinite;
+            font-size: 1.8rem !important;
+            margin-bottom: 20px !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section h3 {
+            background: linear-gradient(135deg, #4b5563, #3b82f6) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            background-size: 200% 200% !important;
+            animation: sectionSubtitleGradient 6s ease-in-out infinite;
+            font-size: 1.4rem !important;
+            margin: 25px 0 15px 0 !important;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Premium text content */
+        .content-main section p {
+            position: relative;
+            z-index: 2;
+            color: #374151 !important;
+            line-height: 1.7 !important;
+            font-size: 1.05rem !important;
+            margin-bottom: 20px !important;
+            animation: textFadeInUp 1s ease-out both;
+        }
+        
+        .content-main section ul {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .content-main section ul li {
+            color: #4b5563 !important;
+            line-height: 1.6 !important;
+            margin-bottom: 8px !important;
+            animation: listItemSlide 1s ease-out both;
+            position: relative;
+            padding-left: 25px !important;
+        }
+        
+        .content-main section ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--color-teal) !important;
+            font-weight: bold;
+            animation: bulletPulse 3s ease-in-out infinite;
+        }
+        
+        /* MASTERPIECE KEYFRAMES */
+        @keyframes anxietyBackground {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 50% 0%, 0% 0%; }
+            25% { background-position: 50% 50%, 50% 100%, 100% 50%, 25% 25%; }
+            50% { background-position: 100% 100%, 0% 50%, 50% 100%, 50% 50%; }
+            75% { background-position: 50% 50%, 50% 0%, 0% 50%, 75% 75%; }
+        }
+        
+        @keyframes headerGradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes headerShine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(300%) rotate(45deg); }
+        }
+        
+        @keyframes navItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes activeNavGlow {
+            0%, 100% { 
+                box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            }
+            50% { 
+                box-shadow: 0 6px 25px rgba(255, 255, 255, 0.5), 0 0 20px rgba(3, 164, 94, 0.3);
+            }
+        }
+        
+        @keyframes anxietyTitleGradient {
+            0% { background-position: 0% 50%; }
+            33% { background-position: 50% 0%; }
+            66% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes titleEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(-40px) scale(0.8);
+                filter: blur(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes anxietyIconFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            33% { transform: translateY(-10px) rotate(5deg) scale(1.05); }
+            66% { transform: translateY(5px) rotate(-3deg) scale(0.98); }
+        }
+        
+        @keyframes anxietyTitleUnderline {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes layoutSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+                filter: blur(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes articleParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(180deg); }
+        }
+        
+        @keyframes tocSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateX(-50px) scale(0.9) rotateY(-10deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes tocParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(180deg); }
+        }
+        
+        @keyframes tocTitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes tocItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-20px) scale(0.95);
+                filter: blur(3px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes mainContentSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(50px) scale(0.95) rotateY(8deg);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0) scale(1) rotateY(0deg);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes mainContentParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(180deg); }
+        }
+        
+        @keyframes sectionSlideIn {
+            0% {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+                filter: blur(8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0px);
+            }
+        }
+        
+        @keyframes sectionParticles {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(180deg); }
+        }
+        
+        @keyframes sectionTitleGradient {
+            0% { background-position: 0% 50%; }
+            33% { background-position: 50% 0%; }
+            66% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes sectionSubtitleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes textFadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes listItemSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bulletPulse {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        /* Responsive masterpiece */
+        @media (max-width: 768px) {
+            .main-header-centered::before { display: none; }
+            .article-layout::before { display: none; }
+            .toc.card::before { display: none; }
+            .content-main::before { display: none; }
+            .content-main section::before { display: none; }
+            .toc ul li a::before { display: none; }
+            
+            .content-article header h1::after {
+                right: -40px;
+                font-size: 1.4rem;
+            }
+            
+            .toc.card {
+                position: static !important;
+            }
+        }
+        
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="brand-logo">
+                    <h2>Clario</h2>
+                </div>
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="index.html" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <ul>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    <li class="dropdown active">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="main-content-no-sidebar">
+            <div class="content-article">
+                <header>
+                    <h1>Understanding Anxiety</h1>
+                </header>
+
+                <div class="article-layout">
+                    <nav class="toc card">
+                        <h2>Table of Contents</h2>
+                        <ul>
+                            <li><a href="#intro">Introduction</a></li>
+                            <li><a href="#types">Types of Anxiety Disorders</a></li>
+                            <li><a href="#symptoms">Symptoms</a></li>
+                            <li><a href="#causes">Causes</a></li>
+                            <li><a href="#diagnosis">Diagnosis</a></li>
+                            <li><a href="#treatment">Treatment</a></li>
+                        </ul>
+                    </nav>
+
+                    <div class="article-main-content">
+                        <section id="intro">
+                            <h2>Introduction</h2>
+                            <p>Anxiety can be understood as the point where normal, everyday worry escalates into something excessive, persistent, and uncontrollable. While occasional worry is a natural part of life, anxiety disorders such as Generalized Anxiety Disorder (GAD) develop when worry spreads across many areas of life, continues over long periods, and becomes difficult to manage. Research highlights two main factors that drive this escalation: intolerance of uncertainty (the inability to cope with not knowing what will happen) and negative beliefs about worry (such as believing that worrying is harmful or uncontrollable). When these factors combine, they trap individuals in a cycle of constant overthinking and distress, turning a normal coping mechanism into a debilitating psychological condition.</p>
+                        </section>
+
+                        <section id="types">
+                            <h2>Types of Anxiety Disorders</h2>
+                            <p>There are several types of anxiety disorders. While all are characterized by symptoms of anxiety, each has its own unique set of characteristics, symptoms, and criteria for diagnosis.</p>
+                            
+                            <h3>Agoraphobia</h3>
+                            <p>Agoraphobia is an irrational and extreme fear of being in a situation where escape is impossible. People often fear that they will experience symptoms of panic or other symptoms in public, which leads them to avoid any situation where they may feel panicked, helpless, or trapped. These avoidance behaviors are often life-limiting, often causing people to avoid driving, shopping in public, air travel, or other situations. In some cases, this fear can become so severe that people are unable to leave their homes.</p>
+                            
+                            <h3>Generalized Anxiety Disorder</h3>
+                            <p>Generalized anxiety disorder (GAD) involves excessive worry and anxiety related to various activities and events. This worry is difficult to control and often shifts from one concern to another. While there is no specific threat, people with GAD find themselves feeling anxious about everyday daily events, current events in the news, relationships, or potential events that might occur.</p>
+                            
+                            <h3>Panic Disorder</h3>
+                            <p>Panic disorder involves experiencing intense and persistent panic attacks that occur unexpectedly with little or no warning. A panic attack has physical and emotional symptoms such as rapid heartbeat, increased respiration, and feelings of extreme terror.</p>
+                            
+                            <h3>Selective Mutism</h3>
+                            <p>Selective mutism is an anxiety disorder that occurs during childhood. It involves experiencing anxiety, embarrassment, or fear that prevents children from speaking in specific settings, such as while at school or around strangers. Selective mutism usually occurs between the ages of two and four and is often accompanied by fidgeting, lack of eye contact, and lack of expressions when faced with a situation the child fears.</p>
+                            
+                            <h3>Social Anxiety Disorder</h3>
+                            <p>Social anxiety disorder (SAD), previously known as social phobia, involves a fear of social situations. This fear may center on specific events, such as public speaking, or may involve a more generalized fear of many different social situations. People who have this condition have an exaggerated sense that other people scrutinize everything they do. They may be very critical of themselves and experience both physical and emotional symptoms of fear in social situations. Such symptoms include shaking, racing heartbeat, stomach upset, and dread. These symptoms often lead people to avoid social situations whenever possible.</p>
+                            
+                            <h3>Specific Phobias</h3>
+                            <p>Specific phobias involve intense fear of a specific object or situation that is overwhelming, irrational, and out of proportion to the actual threat. When they encounter the source of their fear, people with a specific phobia experience immediate symptoms such as sweating, crying, shaking, rapid heartbeat, and increased respiration. As often happens with other anxiety disorders, people with a phobia may go to great lengths to avoid the source of their fear. Such avoidance behaviors can cause additional stress and limit daily activities.</p>
+                        </section>
+
+                        <section id="symptoms">
+                            <h2>Anxiety Disorder Symptoms</h2>
+                            <p>Anxiety disorders come with a host of symptoms and no one person has the same experience. Each disorder tends to have different symptoms as well. The symptoms common to anxiety disorders in general include:</p>
+                            <ul>
+                                <li>Difficulty sleeping</li>
+                                <li>Dizziness</li>
+                                <li>Dry mouth</li>
+                                <li>Feelings of nervousness, worry, panic, fear, and unease</li>
+                                <li>Muscle tightness</li>
+                                <li>Nausea</li>
+                                <li>Rapid or irregular heartbeat</li>
+                                <li>Sweaty or cold hands and/or feet</li>
+                                <li>Tingling or numbness in the hands or feet</li>
+                                <li>Unable to be calm or hold still</li>
+                            </ul>
+                            <p>When you experience the physical and psychological signs of fear and anxiety such as sweating, racing heart, shortness of breath, trembling, worry, or stress, these are cues that something is happening that could be a threat and that you need to deal with it.</p>
+                            <p>This “flight or fight” reaction activates the physical and psychological resources necessary to deal with the potential danger. Although this system works well most of the time, sometimes it can go into overdrive and do more harm than good. When this happens, it might indicate you have an anxiety disorder. Most people experience some anxiety from time to time. The difference between normal anxiety and an anxiety disorder involves the amount of distress it causes and how it affects your ability to function normally.</p>
+                        </section>
+
+                        <section id="causes">
+                            <h2>Causes</h2>
+                            <p>Millions of American adults (as well as children and teens) will experience an anxiety disorder at some point in their lives. No one knows exactly what causes anxiety disorders, although genetics, environment, stress level, brain changes, and trauma may all play a role. Researchers are discovering more about these links all the time. A combination of factors likely plays a role in causing anxiety conditions. Some factors that have been implicated include:</p>
+                            <ul>
+                                <li><strong>Brain chemistry:</strong> Severe or prolonged stress can contribute to changes in the chemical balance in the brain. Such changes can play a part in the onset of anxiety disorders.</li>
+                                <li><strong>Experiences:</strong> Stressful or traumatic events can also contribute to feelings of anxiety.</li>
+                                <li><strong>Family history:</strong> Having close family members with symptoms of anxiety disorders increases the risk that a person will also develop an anxiety condition.</li>
+                                <li><strong>Genetic factors:</strong> Certain genes may predispose a person to a higher likelihood of developing an anxiety disorder.</li>
+                                <li><strong>Medical conditions:</strong> Some underlying health conditions can contribute to feelings of anxiety. Some of these include chronic pain, heart disease, diabetes, thyroid problems, respiratory conditions, drug use, and drug withdrawal.</li>
+                                <li><strong>Personality:</strong> People with certain personality traits, such as introversion and neuroticism, may be more prone to experiencing higher levels of anxiety.</li>
+                            </ul>
+                        </section>
+
+                        <section id="diagnosis">
+                            <h2>Diagnosis</h2>
+                            <p>There are no lab tests that can be done to diagnose an anxiety disorder, though a doctor may perform some tests to rule out physical problems. Your doctor may refer you to a mental health professional, such as a psychiatrist, a psychologist, or a counselor, who will use specific diagnostic tools and questions to help determine what sort of disorder you may have.</p>
+                            <p>A doctor or mental health professional will ask questions and use assessment tools to help determine if you have a disorder. They will want to know the nature of your symptoms, how long they last, and how severe they are. They will also want to understand how they interfere with your ability to function in your everyday daily life. Healthcare practitioners use the "Diagnostic and Statistical Manual of Mental Disorders" (DSM) to diagnose these conditions. Each disorder in the DSM lists specific symptom criteria that a person must meet to be diagnosed with a particular condition.</p>
+                        </section>
+
+                        <section id="treatment">
+                            <h2>Treatments</h2>
+                            <p>There are a variety of options available to treat anxiety disorders. A mental health professional can help determine what works best for you.</p>
+                            
+                            <h3>Psychotherapy</h3>
+                            <p>Psychotherapy can help people learn to manage the emotional, cognitive, and behavioral aspects of anxiety. One particularly effective form of psychotherapy for anxiety disorders is cognitive behavioral therapy (CBT). This approach focuses on helping people identify the automatic negative thoughts and cognitive distortions that contribute to feelings of anxiety. Exposure therapy is another type of CBT that can be helpful for some types of anxiety. In this approach, people are gradually exposed to the things that they fear, often while simultaneously using relaxation techniques to help calm the body's stress response. Research has found that CBT can be effective in the treatment of anxiety disorders, including generalized anxiety disorder, social anxiety disorder, and specific phobias. It can also be helpful for anxiety that occurs as part of OCD and PTSD.</p>
+                            
+                            <h3>Medications</h3>
+                            <p>Some medications can also be prescribed to help relieve symptoms of anxiety. Some of the medications that are most often used for anxiety include:</p>
+                            <ul>
+                                <li><strong>Antidepressants</strong> can help alter the levels of certain neurotransmitters in the brain to help relieve symptoms of anxiety.</li>
+                                <li><strong>Benzodiazepines</strong> work quickly and are often used as a short-term treatment.</li>
+                                <li><strong>Beta-blockers</strong> are usually used to treat high blood pressure, but can also help relieve some of the physical symptoms of anxiety.</li>
+                            </ul>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <!-- Floating Reading Progress Indicator -->
+        <div class="reading-progress-indicator">
+            <div class="progress-circle">
+                <span id="progress-percentage">0%</span>
+            </div>
+            <div class="progress-text">Reading</div>
+        </div>
+    </div>
+    <script src="dashboard.script.js"></script>
+    <div id="toast-notification"></div>
+</body>
+</html>

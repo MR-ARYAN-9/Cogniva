@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condition A-Z | My Wellness</title>
+    <link rel="stylesheet" href="dashboard.style.css">
+    <link rel="stylesheet" href="condition-az.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script src="header-scroll.js" defer></script>
+</head>
+<body>
+    <div class="dashboard-wrapper-no-sidebar">
+        <header class="main-header-centered">
+            <div class="header-top-row">
+                <div class="user-info-right">
+                    Logged in as: <span id="username-display"></span> | <a href="#" id="logout-btn" class="logout-btn-inline"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+            <div class="brand-logo main-logo">
+                    <img src="images/clario.png" alt="Clario Brain Logo " class="logo-img">
+            </div> 
+            <nav class="top-nav">
+                <ul>
+                    <li class="nav-logo">
+                        <img src="images/clario.png" alt="Clario Brain Logo" class="logo-img-small">
+                    </li>
+                    <li><a href="dashboard.html" title="Dashboard"><i class="fas fa-home"></i></a></li>
+                    
+                    <li class="dropdown active">
+                        <a href="condition-az.html">Condition A-Z</a>
+                        <ul class="dropdown-menu">
+                            <li><a href="anxiety.html">Anxiety</a></li>
+                            <li><a href="depression.html">Depression</a></li>
+                            <li><a href="sleep-disorder.html">Sleep Disorder</a></li>
+                            <li><a href="condition-az.html">View More</a></li>
+                            <li><a href="face-analysis.html"><i class="fas fa-user-astronaut"></i> Face Analysis</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="journal.html">Journal</a></li>
+                    <li class="nav-item-spacer"><a href="practice.html">Wellness Practice</a></li>
+                    <li><a href="question.html">Daily Question</a></li>
+                    <li><a href="quiz.html">Quiz</a></li>
+                    <li><a href="chat.html">Chat with AI</a></li>
+                </ul>
+            </nav>
+        </header>
+        <main class="main-content-no-sidebar">
+            <!-- Page Header with Search - Reference Design -->
+            <div class="conditions-header-section">
+                <h1 class="conditions-main-title">Conditions A-Z</h1>
+                <div class="search-container-ref">
+                    <input type="text" class="search-input-ref" placeholder="How can we help you?">
+                    <button class="search-button-ref">GO</button>
+                </div>
+            </div>
+
+            <!-- Category Icons Grid - Reference Design -->
+            <div class="category-icons-section">
+                <div class="category-item-ref">
+                    <div class="category-icon-ref anxiety-ref">
+                        <svg viewBox="0 0 100 100" class="category-svg-ref">
+                            <circle cx="30" cy="40" r="15" fill="#87CEEB"/>
+                            <circle cx="60" cy="35" r="10" fill="#F4A460"/>
+                            <path d="M20,60 Q30,50 40,60 Q50,70 60,60" stroke="#87CEEB" stroke-width="3" fill="none"/>
+                        </svg>
+                    </div>
+                    <p class="category-name-ref">Anxiety</p>
+                </div>
+                
+                <div class="category-item-ref">
+                    <div class="category-icon-ref depression-ref">
+                        <svg viewBox="0 0 100 100" class="category-svg-ref">
+                            <circle cx="50" cy="50" r="20" fill="#4CAF50"/>
+                            <path d="M30,30 L70,70 M30,70 L70,30" stroke="#FFA500" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <p class="category-name-ref">Depression</p>
+                </div>
+                
+                <div class="category-item-ref">
+                    <div class="category-icon-ref meditation-ref">
+                        <svg viewBox="0 0 100 100" class="category-svg-ref">
+                            <circle cx="50" cy="50" r="25" fill="none" stroke="#4CAF50" stroke-width="4"/>
+                            <circle cx="50" cy="50" r="15" fill="none" stroke="#4CAF50" stroke-width="3"/>
+                            <circle cx="50" cy="50" r="8" fill="#4CAF50"/>
+                        </svg>
+                    </div>
+                    <p class="category-name-ref">Meditation</p>
+                </div>
+                
+                <div class="category-item-ref">
+                    <div class="category-icon-ref relationships-ref">
+                        <svg viewBox="0 0 100 100" class="category-svg-ref">
+                            <path d="M30,50 L40,40 L60,40 L70,50 L60,60 L40,60 Z" fill="#4CAF50"/>
+                            <path d="M50,30 L60,40 L50,50 L40,40 Z" fill="#87CEEB"/>
+                        </svg>
+                    </div>
+                    <p class="category-name-ref">Relationships</p>
+                </div>
+                
+                <div class="category-item-ref">
+                    <div class="category-icon-ref improvement-ref">
+                        <svg viewBox="0 0 100 100" class="category-svg-ref">
+                            <rect x="20" y="70" width="15" height="20" fill="#87CEEB"/>
+                            <rect x="35" y="60" width="15" height="30" fill="#4CAF50"/>
+                            <rect x="50" y="50" width="15" height="40" fill="#87CEEB"/>
+                            <polygon points="70,30 75,20 80,30" fill="#FFA500"/>
+                            <line x1="75" y1="30" x2="75" y2="50" stroke="#FFA500" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <p class="category-name-ref">Self-Improvement</p>
+                </div>
+                
+                <div class="category-item-ref">
+                    <div class="category-icon-ref therapy-ref">
+                        <svg viewBox="0 0 100 100" class="category-svg-ref">
+                            <ellipse cx="50" cy="70" rx="20" ry="8" fill="#8B4513"/>
+                            <rect x="48" y="40" width="4" height="30" fill="#8B4513"/>
+                            <ellipse cx="50" cy="30" rx="15" ry="20" fill="#4CAF50"/>
+                            <path d="M40,25 Q45,20 50,25 Q55,20 60,25" stroke="#4CAF50" stroke-width="2" fill="none"/>
+                        </svg>
+                    </div>
+                    <p class="category-name-ref">Therapy</p>
+                </div>
+            </div>
+
+            <!-- Alphabetical Navigation - Reference Design -->
+            <div class="alphabet-nav-section">
+                <p class="alphabet-nav-title">Find a topic by its first letter:</p>
+                <div class="alphabet-buttons-ref">
+                    <button class="alphabet-btn-ref active" data-letter="A">A</button>
+                    <button class="alphabet-btn-ref" data-letter="B">B</button>
+                    <button class="alphabet-btn-ref" data-letter="C">C</button>
+                    <button class="alphabet-btn-ref" data-letter="D">D</button>
+                    <button class="alphabet-btn-ref" data-letter="E">E</button>
+                    <button class="alphabet-btn-ref" data-letter="F">F</button>
+                    <button class="alphabet-btn-ref" data-letter="G">G</button>
+                    <button class="alphabet-btn-ref" data-letter="H">H</button>
+                    <button class="alphabet-btn-ref" data-letter="I">I</button>
+                    <button class="alphabet-btn-ref" data-letter="K">K</button>
+                    <button class="alphabet-btn-ref" data-letter="L">L</button>
+                    <button class="alphabet-btn-ref" data-letter="M">M</button>
+                    <button class="alphabet-btn-ref" data-letter="N">N</button>
+                    <button class="alphabet-btn-ref" data-letter="O">O</button>
+                    <button class="alphabet-btn-ref" data-letter="P">P</button>
+                    <button class="alphabet-btn-ref" data-letter="Q">Q</button>
+                    <button class="alphabet-btn-ref" data-letter="S">S</button>
+                    <button class="alphabet-btn-ref" data-letter="T">T</button>
+                </div>
+            </div>
+
+           <!-- Original Content Preserved -->
+           <header>
+                 <h1 class="page-title">Health Conditions A-Z</h1>
+                 <p class="page-subtitle">Comprehensive guide to mental health conditions organized alphabetically</p>
+           </header>
+           
+           <!-- Letter A -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">A</h2>
+                
+                <!-- Reference-style condition list -->
+                <div class="reference-conditions-section">
+                    <div class="letter-badge-ref">
+                        <span class="letter-badge-text">A</span>
+                    </div>
+                    <div class="conditions-list-ref">
+                        <div class="condition-row-ref">
+                            <a href="#" class="condition-link-ref">Addiction</a>
+                            <a href="adhd.html" class="condition-link-ref">ADHD, Childhood</a>
+                            <a href="#" class="condition-link-ref">Adjustment Disorder</a>
+                            <a href="#" class="condition-link-ref">Alcohol Addiction</a>
+                        </div>
+                        <div class="condition-row-ref">
+                            <a href="#" class="condition-link-ref">Alzheimer's Disease</a>
+                            <a href="#" class="condition-link-ref">Anorexia</a>
+                            <a href="#" class="condition-link-ref">Antisocial Personality Disorder</a>
+                            <a href="anxiety.html" class="condition-link-ref">Anxiety</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Original cards grid -->
+                <div class="conditions-grid">
+                    <a href="anxiety.html" class="quick-link-card-verywell">
+                        <i class="fas fa-cloud-sun"></i>
+                        <h3>Anxiety</h3>
+                        <p>Learn about types, symptoms, and treatments.</p>
+                    </a>
+                    <a href="adhd.html" class="quick-link-card-verywell">
+                        <i class="fas fa-head-side-virus"></i>
+                        <h3>ADHD</h3>
+                        <p>Attention Deficit Hyperactivity Disorder symptoms and management.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-wine-bottle"></i>
+                        <h3>Addiction</h3>
+                        <p>Understanding substance and behavioral addictions.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-user-times"></i>
+                        <h3>Agoraphobia</h3>
+                        <p>Fear of situations where escape might be difficult.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter B -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">B</h2>
+                <div class="conditions-grid">
+                    <a href="bipolar.html" class="quick-link-card-verywell">
+                        <i class="fas fa-person-dots-from-line"></i>
+                        <h3>Bipolar Disorder</h3>
+                        <p>Find resources on living with bipolar disorder.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-user-injured"></i>
+                        <h3>Borderline Personality</h3>
+                        <p>Understanding intense relationships and emotions.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-weight-scale"></i>
+                        <h3>Body Dysmorphia</h3>
+                        <p>Distorted body image and appearance concerns.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-fire-flame-curved"></i>
+                        <h3>Burnout</h3>
+                        <p>Work-related stress and emotional exhaustion.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter C -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">C</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-brain"></i>
+                        <h3>Chronic Pain</h3>
+                        <p>Coping strategies and treatment options.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-child"></i>
+                        <h3>Conduct Disorder</h3>
+                        <p>Behavioral problems in children and teens.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter D -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">D</h2>
+                
+                <!-- Reference-style condition list -->
+                <div class="reference-conditions-section">
+                    <div class="letter-badge-ref">
+                        <span class="letter-badge-text">D</span>
+                    </div>
+                    <div class="conditions-list-ref">
+                        <div class="condition-row-ref">
+                            <a href="#" class="condition-link-ref">Delayed Sleep Phase Syndrome</a>
+                            <a href="#" class="condition-link-ref">Dementia</a>
+                            <a href="depression.html" class="condition-link-ref">Depression</a>
+                            <a href="#" class="condition-link-ref">Depression, Childhood</a>
+                        </div>
+                        <div class="condition-row-ref">
+                            <a href="#" class="condition-link-ref">Disruptive Mood Dysregulation Disorder</a>
+                            <a href="#" class="condition-link-ref">Drug Addiction</a>
+                            <a href="#" class="condition-link-ref">DSM-5</a>
+                            <a href="#" class="condition-link-ref">Dissociative Disorders</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Original cards grid -->
+                <div class="conditions-grid">
+                    <a href="depression.html" class="quick-link-card-verywell">
+                        <i class="fas fa-cloud-moon"></i>
+                        <h3>Depression</h3>
+                        <p>Understand the signs and how to seek help.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-memory"></i>
+                        <h3>Dementia</h3>
+                        <p>Cognitive decline and memory disorders.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-user-slash"></i>
+                        <h3>Dissociative Disorders</h3>
+                        <p>Disconnection from thoughts, identity, or memory.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter E -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">E</h2>
+                
+                <!-- Reference-style condition list -->
+                <div class="reference-conditions-section">
+                    <div class="letter-badge-ref">
+                        <span class="letter-badge-text">E</span>
+                    </div>
+                    <div class="conditions-list-ref">
+                        <div class="condition-row-ref">
+                            <a href="eating-disorders.html" class="condition-link-ref">Eating Disorders</a>
+                            <a href="#" class="condition-link-ref">Emotional Dysregulation</a>
+                            <a href="#" class="condition-link-ref">Anxiety Disorders</a>
+                            <a href="#" class="condition-link-ref">Explosive Disorder</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Original cards grid -->
+                <div class="conditions-grid">
+                    <a href="eating-disorders.html" class="quick-link-card-verywell">
+                        <i class="fas fa-utensils"></i>
+                        <h3>Eating Disorders</h3>
+                        <p>Anorexia, bulimia, and binge eating disorders.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter F -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">F</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Phobias</h3>
+                        <p>Specific fears and avoidance behaviors.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter G -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">G</h2>
+                <div class="conditions-grid">
+                    <a href="gaslighting.html" class="quick-link-card-verywell">
+                        <i class="fas fa-mask"></i>
+                        <h3>Gaslighting</h3>
+                        <p>Psychological manipulation and abuse patterns.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-sad-tear"></i>
+                        <h3>Grief & Loss</h3>
+                        <p>Coping with bereavement and major losses.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter H -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">H</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-eye-slash"></i>
+                        <h3>Hoarding</h3>
+                        <p>Difficulty discarding possessions.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter I -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">I</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-bed"></i>
+                        <h3>Insomnia</h3>
+                        <p>Sleep difficulties and disorders.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-fist-raised"></i>
+                        <h3>Intermittent Explosive</h3>
+                        <p>Sudden episodes of aggressive behavior.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter M -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">M</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-head-side-cough"></i>
+                        <h3>Major Depression</h3>
+                        <p>Severe form of depressive disorder.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-balance-scale"></i>
+                        <h3>Mood Disorders</h3>
+                        <p>Conditions affecting emotional state.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter N -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">N</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-crown"></i>
+                        <h3>Narcissistic Personality</h3>
+                        <p>Grandiose sense of self-importance.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter O -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">O</h2>
+                <div class="conditions-grid">
+                    <a href="ocd.html" class="quick-link-card-verywell">
+                        <i class="fas fa-sync-alt"></i>
+                        <h3>Obsessive-Compulsive</h3>
+                        <p>Explore intrusive thoughts and compulsions.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-user-alt-slash"></i>
+                        <h3>Oppositional Defiant</h3>
+                        <p>Pattern of defiant behavior in children.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter P -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">P</h2>
+                <div class="conditions-grid">
+                    <a href="panic.html" class="quick-link-card-verywell">
+                        <i class="fas fa-heart-pulse"></i>
+                        <h3>Panic Disorder</h3>
+                        <p>Learn about sudden and repeated panic attacks.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-theater-masks"></i>
+                        <h3>Personality Disorders</h3>
+                        <p>Patterns of thinking and behavior.</p>
+                    </a>
+                    <a href="ptsd.html" class="quick-link-card-verywell">
+                        <i class="fas fa-shield-virus"></i>
+                        <h3>PTSD</h3>
+                        <p>Post-traumatic stress disorder recovery.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter S -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">S</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-puzzle-piece"></i>
+                        <h3>Schizophrenia</h3>
+                        <p>Understanding symptoms and treatments.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-heart-broken"></i>
+                        <h3>Seasonal Depression</h3>
+                        <p>Seasonal Affective Disorder (SAD).</p>
+                    </a>
+                    <a href="sleep-disorder.html" class="quick-link-card-verywell">
+                        <i class="fas fa-bed"></i>
+                        <h3>Sleep Disorders</h3>
+                        <p>Information on insomnia, apnea, and more.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-user-friends"></i>
+                        <h3>Social Anxiety</h3>
+                        <p>Fear of social situations and judgment.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-exclamation"></i>
+                        <h3>Stress Disorders</h3>
+                        <p>Acute and chronic stress responses.</p>
+                    </a>
+                </div>
+           </section>
+
+           <!-- Letter T -->
+           <section class="alphabet-section">
+                <h2 class="alphabet-header">T</h2>
+                <div class="conditions-grid">
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-car-crash"></i>
+                        <h3>Trauma Disorders</h3>
+                        <p>Effects of traumatic experiences.</p>
+                    </a>
+                    <a href="#" class="quick-link-card-verywell">
+                        <i class="fas fa-repeat"></i>
+                        <h3>Trichotillomania</h3>
+                        <p>Compulsive hair pulling disorder.</p>
+                    </a>
+                </div>
+           </section>
+        </main>
+    </div>
+
+    <script src="dashboard.script.js"></script>
+    <div id="toast-notification"></div>
+</body>
+</html>
