@@ -1,4 +1,4 @@
-# Clario - Mental Wellness Platform 🧠
+# Cogniva – Cognitive Wellness AI Platform 🧠
 
 A comprehensive mental health and wellness web application that provides emotional tracking, AI-powered chat support, journaling, sleep monitoring, and mental health condition resources.
 
